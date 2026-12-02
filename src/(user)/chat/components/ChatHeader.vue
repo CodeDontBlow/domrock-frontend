@@ -36,8 +36,8 @@ const dataFormatada = computed<string>(() => {
   return props.data.startsWith('[') ? props.data : `[${props.data}]`
 })
 
-const podeCompartilhar = computed<boolean>(() =>
-  ETAPAS_DE_ENVIO.includes(props.etapaAprovacao) && !props.ocupado,
+const podeCompartilhar = computed<boolean>(
+  () => ETAPAS_DE_ENVIO.includes(props.etapaAprovacao) && !props.ocupado,
 )
 
 const motivoDesabilitado = computed<string | undefined>(() => {
@@ -50,8 +50,8 @@ const motivoDesabilitado = computed<string | undefined>(() => {
   return undefined
 })
 
-const mostrarBotao = computed<boolean>(() =>
-  props.etapaAprovacao !== 'somente_leitura' && props.etapaAprovacao !== 'enviada',
+const mostrarBotao = computed<boolean>(
+  () => props.etapaAprovacao !== 'somente_leitura' && props.etapaAprovacao !== 'enviada',
 )
 </script>
 
@@ -62,7 +62,9 @@ const mostrarBotao = computed<boolean>(() =>
         <h1 class="chat-header-nome" :title="nomeExibicao">{{ nomeExibicao }}</h1>
         <template v-if="campanha">
           <EtiquetaStatus :status="campanha.status" />
-          <span v-if="campanha.versao_atual !== null" class="chat-header-versao">v{{ campanha.versao_atual }}</span>
+          <span v-if="campanha.versao_atual !== null" class="chat-header-versao"
+            >v{{ campanha.versao_atual }}</span
+          >
         </template>
       </div>
       <p class="chat-header-data">{{ dataFormatada }}</p>
@@ -72,7 +74,7 @@ const mostrarBotao = computed<boolean>(() =>
       <!-- Botão de parâmetros (IconButton, 427:713): 40x40, sem fundo, ícone bi-sliders 20px -->
       <button
         type="button"
-        class="chat-header-btn chat-header-btn--sliders"
+        class="chat-header-btn chat-header-btn--sliders text-body"
         aria-label="Parâmetros da simulação"
         :aria-expanded="painelAberto"
         aria-controls="tab-simulacao"
@@ -86,12 +88,12 @@ const mostrarBotao = computed<boolean>(() =>
       <button
         v-if="mostrarBotao"
         type="button"
-        class="chat-header-btn chat-header-btn--compartilhar"
+        class="chat-header-btn chat-header-btn--compartilhar text-body!"
         :disabled="!podeCompartilhar"
         :title="!podeCompartilhar ? motivoDesabilitado : undefined"
         @click="emit('compartilhar')"
       >
-        <i class="bi bi-share-fill" aria-hidden="true" />
+        <i class="bi bi-share-fill text-body" aria-hidden="true" />
         Compartilhar Campanha
       </button>
     </div>
@@ -107,9 +109,8 @@ const mostrarBotao = computed<boolean>(() =>
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 82px;
   box-sizing: border-box;
-  padding: 20px;
+  padding: 15px 24px;
   gap: 10px;
   background-color: var(--color-black-bg1);
   border-bottom: 2px solid var(--color-black-bg2);
@@ -171,7 +172,9 @@ const mostrarBotao = computed<boolean>(() =>
 .chat-header-btn {
   border: none;
   cursor: pointer;
-  transition: opacity 0.15s, background-color 0.15s;
+  transition:
+    opacity 0.15s,
+    background-color 0.15s;
 }
 
 .chat-header-btn:focus-visible {
@@ -189,7 +192,6 @@ const mostrarBotao = computed<boolean>(() =>
   border-radius: 100px;
   background: transparent;
   color: var(--color-white-txt1);
-  font-size: 20px;
   padding: 0;
 }
 
@@ -206,19 +208,11 @@ const mostrarBotao = computed<boolean>(() =>
 .chat-header-btn--compartilhar {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
   padding: 10px 15px;
   border-radius: 5px;
   background-color: var(--color-black-bg2);
   color: var(--color-white-txt1);
-  font-family: var(--font-raleway);
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 20px;
-}
-
-.chat-header-btn--compartilhar i {
-  font-size: 20px;
 }
 
 .chat-header-btn--compartilhar:hover:not(:disabled) {

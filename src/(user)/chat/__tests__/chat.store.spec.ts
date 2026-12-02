@@ -1,13 +1,25 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { api } from '@/services/api'
 import { createPinia, setActivePinia } from 'pinia'
 import { AxiosError, AxiosHeaders } from 'axios'
 import { definirServicoCampanha, definirServicoCampanhas, useChatStore } from '../stores/chat'
 import { FakeServicoCampanhas, campanhaReprovada } from '../../campanhas/__tests__/fakes'
-import { FakeServicoCampanha, regraBlackFriday, resultadoBlackFriday, resultadoDoCriterio } from './fakes'
+import {
+  FakeServicoCampanha,
+  regraBlackFriday,
+  resultadoBlackFriday,
+  resultadoDoCriterio,
+} from './fakes'
 
 function erroHttp(status: number, data: unknown): AxiosError {
   const config = { headers: new AxiosHeaders() }
-  return new AxiosError('falhou', 'ERR', config, null, { status, statusText: '', data, headers: {}, config })
+  return new AxiosError('falhou', 'ERR', config, null, {
+    status,
+    statusText: '',
+    data,
+    headers: {},
+    config,
+  })
 }
 
 describe('useChatStore', () => {
@@ -31,7 +43,11 @@ describe('useChatStore', () => {
   })
 
   it('não deixa simular enquanto falta parâmetro obrigatório', async () => {
-    servico.respostaChat = { chat_id: 'c', response: 'Qual o orçamento?', regra: regraBlackFriday({ orcamento_limite: null }) }
+    servico.respostaChat = {
+      chat_id: 'c',
+      response: 'Qual o orçamento?',
+      regra: regraBlackFriday({ orcamento_limite: null }),
+    }
     const chat = useChatStore()
 
     await chat.enviar('Black Friday')
@@ -69,11 +85,18 @@ describe('useChatStore', () => {
   it('mostra os erros de validação que o backend devolve', async () => {
     const chat = useChatStore()
     await chat.enviar('Black Friday')
-    servico.falha = erroHttp(422, { etapa: 'validacao', mensagem: 'x', erros: ['orcamento_limite: obrigatório'] })
+    servico.falha = erroHttp(422, {
+      etapa: 'validacao',
+      mensagem: 'x',
+      erros: ['orcamento_limite: obrigatório'],
+    })
 
     await chat.simular()
 
-    expect(chat.mensagens[chat.mensagens.length - 1]).toMatchObject({ papel: 'erro', texto: 'Revise a campanha: orcamento_limite: obrigatório' })
+    expect(chat.mensagens[chat.mensagens.length - 1]).toMatchObject({
+      papel: 'erro',
+      texto: 'Revise a campanha: orcamento_limite: obrigatório',
+    })
     expect(chat.simulando).toBe(false)
   })
 
@@ -141,7 +164,9 @@ describe('enviar para aprovação', () => {
 
     await chat.enviarParaAprovacao('  Natal 2025 ')
 
-    expect(servico.salvamentos).toEqual([{ chatId: chat.chatId, simulacaoId: 346, nome: 'Natal 2025' }])
+    expect(servico.salvamentos).toEqual([
+      { chatId: chat.chatId, simulacaoId: 346, nome: 'Natal 2025' },
+    ])
     expect(servico.submissoes).toEqual([12])
     expect(chat.etapaAprovacao).toBe('enviada')
     expect(chat.mensagens[chat.mensagens.length - 1]?.texto).toContain('Aguardando Aprovação')
@@ -154,7 +179,12 @@ describe('enviar para aprovação', () => {
 
     await chat.enviarParaAprovacao('Natal 2025')
 
-    expect(chat.campanha).toEqual({ id: 12, nome: 'Natal 2025', status: 'AGUARDANDO_APROVACAO', versao_atual: 1 })
+    expect(chat.campanha).toEqual({
+      id: 12,
+      nome: 'Natal 2025',
+      status: 'AGUARDANDO_APROVACAO',
+      versao_atual: 1,
+    })
     chat.novaConversa()
     expect(chat.campanha).toBeNull()
   })
@@ -225,7 +255,10 @@ describe('enviar para aprovação', () => {
     servico.falhaSubmeter = erroHttp(409, { message: 'Campanha em AGUARDANDO_APROVACAO' })
 
     await chat.enviarParaAprovacao('Natal 2025')
-    expect(chat.mensagens[chat.mensagens.length - 1]).toMatchObject({ papel: 'erro', texto: 'Campanha em AGUARDANDO_APROVACAO' })
+    expect(chat.mensagens[chat.mensagens.length - 1]).toMatchObject({
+      papel: 'erro',
+      texto: 'Campanha em AGUARDANDO_APROVACAO',
+    })
     expect(chat.etapaAprovacao).toBe('pronta')
 
     await chat.enviarParaAprovacao('Natal 2025')
@@ -378,7 +411,9 @@ describe('reabrir conversa da campanha no chat (A6-92)', () => {
     await chat.abrirCampanha(12)
 
     let resolverAgir: (() => void) | null = null
-    const promessaAgir = new Promise<void>((r) => { resolverAgir = r })
+    const promessaAgir = new Promise<void>((r) => {
+      resolverAgir = r
+    })
     const agirOriginal = servicoCampanhas.agir.bind(servicoCampanhas)
     servicoCampanhas.agir = async (id, acao) => {
       await promessaAgir
@@ -444,8 +479,11 @@ describe('reabrir conversa da campanha no chat (A6-92)', () => {
   it('conversa reaberta não repete as mensagens de sistema que voltam em mensagens_sistema', async () => {
     const chat = useChatStore()
     const reprovacao = {
-      id: 7, papel: 'sistema' as const, tipo: 'STATUS' as const,
-      texto: 'Reprovado por Sérgio: custo alto', criada_em: '2026-10-28T02:19:00Z',
+      id: 7,
+      papel: 'sistema' as const,
+      tipo: 'STATUS' as const,
+      texto: 'Reprovado por Sérgio: custo alto',
+      criada_em: '2026-10-28T02:19:00Z',
     }
     servicoCampanhas.campanha = campanhaReprovada({ id: 12, acoes: ['RENOMEAR'] })
     servicoCampanha.conversaGravada = {
@@ -455,7 +493,11 @@ describe('reabrir conversa da campanha no chat (A6-92)', () => {
     }
     await chat.abrirCampanha(12)
     servicoCampanha.respostaChat = {
-      chat_id: 'chat-12', response: 'Certo!', regra: null, events: [], mensagens_sistema: [reprovacao],
+      chat_id: 'chat-12',
+      response: 'Certo!',
+      regra: null,
+      events: [],
+      mensagens_sistema: [reprovacao],
     }
 
     await chat.enviar('Vamos ajustar')
@@ -510,16 +552,21 @@ describe('reabrir conversa da campanha no chat (A6-92)', () => {
     expect(localStorage.getItem('chat_id')).toBe('chat-12')
   })
 
-  it.each([404, 403])('F5 em conversa inexistente ou sem acesso (%i) gera nova conversa (item B9)', async (status) => {
-    const chat = useChatStore()
-    localStorage.setItem('chat_id', 'chat-inexistente')
-    servicoCampanha.falhaBuscarMensagens = erroHttp(status, { message: 'Sem acesso ou não encontrado' })
+  it.each([404, 403])(
+    'F5 em conversa inexistente ou sem acesso (%i) gera nova conversa (item B9)',
+    async (status) => {
+      const chat = useChatStore()
+      localStorage.setItem('chat_id', 'chat-inexistente')
+      servicoCampanha.falhaBuscarMensagens = erroHttp(status, {
+        message: 'Sem acesso ou não encontrado',
+      })
 
-    await chat.restaurarSessaoSeVazio()
+      await chat.restaurarSessaoSeVazio()
 
-    expect(chat.chatId).not.toBe('chat-inexistente')
-    expect(localStorage.getItem('chat_id')).toBeNull()
-  })
+      expect(chat.chatId).not.toBe('chat-inexistente')
+      expect(localStorage.getItem('chat_id')).toBeNull()
+    },
+  )
 
   it('navegação interna não refaz a busca se a store já tiver mensagens', async () => {
     const chat = useChatStore()
@@ -593,7 +640,9 @@ describe('reabrir conversa da campanha no chat (A6-92)', () => {
     const chat = useChatStore()
 
     let resolver12: (() => void) | null = null
-    const promessa12 = new Promise<void>((r) => { resolver12 = r })
+    const promessa12 = new Promise<void>((r) => {
+      resolver12 = r
+    })
 
     servicoCampanhas.abrir = async (id: number) => {
       if (id === 12) await promessa12
@@ -620,11 +669,20 @@ describe('reabrir conversa da campanha no chat (A6-92)', () => {
   it('carregarResultadoSimulacao mantém simulacao_id em simulacoesCarregando até terminar (item B6)', async () => {
     const chat = useChatStore()
     chat.mensagens = [
-      { id: 10, chave: 'b-10', papel: 'sistema', tipo: 'SIMULACAO', simulacao_id: 345, texto: 'Simulação' },
+      {
+        id: 10,
+        chave: 'b-10',
+        papel: 'sistema',
+        tipo: 'SIMULACAO',
+        simulacao_id: 345,
+        texto: 'Simulação',
+      },
     ]
 
     let resolverBusca: (() => void) | null = null
-    const promessaBusca = new Promise<void>((r) => { resolverBusca = r })
+    const promessaBusca = new Promise<void>((r) => {
+      resolverBusca = r
+    })
     const buscarOriginal = servicoCampanha.buscarSimulacao.bind(servicoCampanha)
     servicoCampanha.buscarSimulacao = async (id: number) => {
       await promessaBusca
@@ -639,5 +697,264 @@ describe('reabrir conversa da campanha no chat (A6-92)', () => {
 
     expect(chat.simulacoesCarregando).not.toContain(345)
     expect(chat.mensagens[0]?.resultado).toBeDefined()
+  })
+})
+
+describe('solicitação de correção na base de dados (HITL)', () => {
+  let servico: FakeServicoCampanha
+
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    servico = new FakeServicoCampanha()
+    definirServicoCampanha(servico)
+  })
+
+  it('cartão aparece a partir de resposta.solicitacao (correção e intercorrência)', async () => {
+    const chat = useChatStore()
+
+    // Teste para Correção da base
+    servico.respostaChat = {
+      chat_id: 'chat-correcao-1',
+      response: 'Aqui está a proposta de transferência.',
+      regra: null,
+      solicitacao: {
+        categoria: 'CORRECAO',
+        tipo: 'TRANSFERENCIA_LOJA',
+        tipo_rotulo: 'Transferência de loja',
+        matricula: 'MATRIC-38',
+        competencia: '2025-10',
+        antes: '33',
+        depois: '8',
+        antes_rotulo: 'MATRIC-38 na loja 33',
+        depois_rotulo: 'MATRIC-38 na loja 8',
+        motivo: 'Transferida para a loja 8 em outubro',
+      },
+    }
+
+    await chat.enviar('transfira a MATRIC-38 para a loja 8')
+
+    const msgCorrecao = chat.mensagens.find((m) => m.papel === 'agente')
+    expect(msgCorrecao?.solicitacao).toBeDefined()
+    expect(msgCorrecao?.solicitacao?.categoria).toBe('CORRECAO')
+    expect(msgCorrecao?.solicitacao?.tipo).toBe('TRANSFERENCIA_LOJA')
+    expect(msgCorrecao?.solicitacao?.tipo_rotulo).toBe('Transferência de loja')
+    expect(msgCorrecao?.solicitacao?.matricula).toBe('MATRIC-38')
+    expect(msgCorrecao?.solicitacao?.antes).toBe('33')
+    expect(msgCorrecao?.solicitacao?.depois).toBe('8')
+    expect(msgCorrecao?.solicitacao?.status).toBe('rascunho')
+
+    // Teste para Intercorrência de RH
+    servico.respostaChat = {
+      chat_id: 'chat-intercorrencia-1',
+      response: 'Planejei as férias.',
+      regra: null,
+      solicitacao: {
+        categoria: 'INTERCORRENCIA',
+        tipo: 'FERIAS',
+        tipo_rotulo: 'Férias',
+        matricula: 'MATRIC-12',
+        competencia: '2025-12',
+        antes: null,
+        depois: { data_inicio: '2025-12-01', data_fim: '2025-12-15' },
+        antes_rotulo: null,
+        depois_rotulo: 'Férias de 01/12/2025 a 15/12/2025',
+        motivo: 'Férias programadas',
+      },
+    }
+
+    await chat.enviar('coloque férias para MATRIC-12')
+
+    const msgIntercorrencia = chat.mensagens[chat.mensagens.length - 1]
+    expect(msgIntercorrencia?.solicitacao).toBeDefined()
+    expect(msgIntercorrencia?.solicitacao?.categoria).toBe('INTERCORRENCIA')
+    expect(msgIntercorrencia?.solicitacao?.tipo).toBe('FERIAS')
+    expect(msgIntercorrencia?.solicitacao?.tipo_rotulo).toBe('Férias')
+    expect(msgIntercorrencia?.solicitacao?.depois).toEqual({
+      data_inicio: '2025-12-01',
+      data_fim: '2025-12-15',
+    })
+    expect(msgIntercorrencia?.solicitacao?.status).toBe('rascunho')
+  })
+
+  it('confirmar chama POST /api/chat/{chat_id}/correcoes com só os campos do backend e avisa sucesso', async () => {
+    const postSpy = vi
+      .spyOn(api, 'post')
+      .mockResolvedValue({ data: { id: 77, status: 'PENDENTE' } })
+
+    const chat = useChatStore()
+    chat.chatId = 'chat-teste-123'
+    chat.mensagens = [
+      {
+        id: 1,
+        chave: 'm-1',
+        papel: 'agente',
+        texto: 'Aqui está a proposta',
+        solicitacao: {
+          categoria: 'CORRECAO',
+          tipo: 'TRANSFERENCIA_LOJA',
+          tipo_rotulo: 'Transferência de loja',
+          matricula: 'MATRIC-38',
+          competencia: '2025-10',
+          antes: '33',
+          depois: '8',
+          antes_rotulo: 'MATRIC-38 na loja 33',
+          depois_rotulo: 'MATRIC-38 na loja 8',
+          motivo: 'Motivo inicial',
+          status: 'rascunho',
+        },
+      },
+    ]
+
+    const msg = chat.mensagens[0]!
+    await chat.enviarSolicitacaoCorrecao(msg, 'Novo motivo aprovado pelo gerente')
+
+    expect(postSpy).toHaveBeenCalledWith('/api/chat/chat-teste-123/correcoes', {
+      tipo: 'TRANSFERENCIA_LOJA',
+      matricula: 'MATRIC-38',
+      competencia: '2025-10',
+      antes: '33',
+      depois: '8',
+      motivo: 'Novo motivo aprovado pelo gerente',
+    })
+
+    expect(msg.solicitacao?.id).toBe(77)
+    expect(msg.solicitacao?.status).toBe('PENDENTE')
+    expect(msg.solicitacao?.enviada).toBe(true)
+    expect(msg.solicitacao?.statusEnvio).toBe('sucesso')
+    expect(
+      chat.mensagens.some(
+        (m) =>
+          m.papel === 'sistema' &&
+          m.texto === 'Abri o pedido; ele vale depois que um Supervisor aprovar',
+      ),
+    ).toBe(true)
+
+    postSpy.mockRestore()
+  })
+
+  it('erro no confirmar deixa cartão em erro e nunca exibe mensagem de sucesso', async () => {
+    const postSpy = vi.spyOn(api, 'post').mockRejectedValue({
+      response: { data: { message: 'Conversa chat-erro não encontrada' } },
+    })
+
+    const chat = useChatStore()
+    chat.chatId = 'chat-erro'
+    chat.mensagens = [
+      {
+        id: 1,
+        chave: 'm-1',
+        papel: 'agente',
+        texto: 'Aqui está a proposta',
+        solicitacao: {
+          categoria: 'CORRECAO',
+          tipo: 'TRANSFERENCIA_LOJA',
+          matricula: 'MATRIC-38',
+          competencia: '2025-10',
+          antes: '33',
+          depois: '8',
+          motivo: 'Motivo inicial',
+          status: 'rascunho',
+        },
+      },
+    ]
+
+    const msg = chat.mensagens[0]!
+    await chat.enviarSolicitacaoCorrecao(msg, 'Motivo')
+
+    expect(msg.solicitacao?.statusEnvio).toBe('erro')
+    expect(msg.solicitacao?.status).toBe('erro')
+    expect(msg.solicitacao?.erroEnvio).toBe('Conversa chat-erro não encontrada')
+
+    // NUNCA exibe mensagem de sucesso
+    expect(
+      chat.mensagens.some((m) => m.papel === 'sistema' && m.texto.includes('Abri o pedido')),
+    ).toBe(false)
+    expect(
+      chat.mensagens.some(
+        (m) => m.papel === 'erro' && m.texto.includes('Conversa chat-erro não encontrada'),
+      ),
+    ).toBe(true)
+
+    postSpy.mockRestore()
+  })
+
+  it('rascunho pendente vai no próximo POST /api/chat e sem rascunho não vai', async () => {
+    const chat = useChatStore()
+    chat.chatId = 'chat-refinar'
+    chat.mensagens = [
+      {
+        id: 1,
+        chave: 'm-1',
+        papel: 'agente',
+        texto: 'Aqui está a proposta',
+        solicitacao: {
+          categoria: 'CORRECAO',
+          tipo: 'TRANSFERENCIA_LOJA',
+          tipo_rotulo: 'Transferência de loja',
+          matricula: 'MATRIC-38',
+          competencia: '2025-10',
+          antes: '33',
+          depois: '8',
+          motivo: 'Motivo do rascunho',
+          status: 'rascunho',
+          statusEnvio: 'pendente',
+        },
+      },
+    ]
+
+    await chat.enviar('troque a loja de destino para 12')
+
+    // O rascunho limpo (sem estado local) deve ter sido enviado
+    const ultimaConversa = servico.conversas[servico.conversas.length - 1]
+    expect(ultimaConversa?.solicitacao).toEqual({
+      categoria: 'CORRECAO',
+      tipo: 'TRANSFERENCIA_LOJA',
+      tipo_rotulo: 'Transferência de loja',
+      matricula: 'MATRIC-38',
+      competencia: '2025-10',
+      antes: '33',
+      depois: '8',
+      antes_rotulo: undefined,
+      depois_rotulo: undefined,
+      motivo: 'Motivo do rascunho',
+    })
+
+    // Se a solicitação já foi enviada, não deve mandar o campo
+    chat.mensagens[0]!.solicitacao!.enviada = true
+    chat.mensagens[0]!.solicitacao!.status = 'enviada'
+    chat.mensagens[0]!.solicitacao!.statusEnvio = 'sucesso'
+
+    await chat.enviar('obrigado')
+    const conversaSemRascunho = servico.conversas[servico.conversas.length - 1]
+    expect(conversaSemRascunho?.solicitacao).toBeNull()
+  })
+
+  it('cancelarSolicitacaoCorrecao descarta o rascunho e atualizarMotivoSolicitacao altera o motivo', () => {
+    const chat = useChatStore()
+    chat.mensagens = [
+      {
+        id: 1,
+        chave: 'm-1',
+        papel: 'agente',
+        texto: 'Proposta',
+        solicitacao: {
+          categoria: 'CORRECAO',
+          tipo: 'TRANSFERENCIA_LOJA',
+          matricula: 'MATRIC-1',
+          competencia: '2025-10',
+          antes: '1',
+          depois: '2',
+          motivo: 'motivo antigo',
+          status: 'rascunho',
+        },
+      },
+    ]
+
+    const msg = chat.mensagens[0]!
+    chat.atualizarMotivoSolicitacao(msg, 'motivo novo')
+    expect(msg.solicitacao?.motivo).toBe('motivo novo')
+
+    chat.cancelarSolicitacaoCorrecao(msg)
+    expect(msg.solicitacao).toBeNull()
   })
 })

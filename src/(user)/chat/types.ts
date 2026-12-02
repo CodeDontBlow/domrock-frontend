@@ -2,7 +2,8 @@
 
 import type { StatusCampanha } from '../campanha/types'
 
-export type TipoParametro = 'date_range' | 'percentage' | 'multi_select' | 'currency'
+/** `month`: competência "YYYY-MM", como o mês de referência da campanha futura (ADR-006). */
+export type TipoParametro = 'date_range' | 'percentage' | 'multi_select' | 'currency' | 'month'
 
 export interface OpcaoParametro {
   id: string
@@ -14,7 +15,7 @@ export interface Periodo {
   data_fim: string | null
 }
 
-export type ValorParametro = Periodo | number | string[] | null
+export type ValorParametro = Periodo | number | string | string[] | null
 
 export interface ParametroRegra {
   key: string
@@ -105,7 +106,7 @@ export interface RespostaChat {
   events?: EventoAgente[]
   trilha?: TrilhaChat | null
   mensagens_sistema?: MensagemGravada[]
-  solicitacao?: unknown | null
+  solicitacao?: Solicitacao | null
 }
 
 export interface QuebraDimensao {
@@ -156,7 +157,35 @@ export interface AtingimentoMeta {
   diferenca?: number
 }
 
+/** Custo da campanha se a venda do período chegar à meta (A6-93). */
+export interface SimulacaoNaMeta {
+  fator: number
+  vendas_na_meta: number
+  comissao_sem_campanha: number
+  comissao_com_campanha: number
+  custo_adicional: number
+  /** null quando a ficha não tem orçamento (A6-93). */
+  cabe_no_orcamento: boolean | null
+}
+
+/** Contrato A6-77: valores finais calculados pela Lana, por matrícula e competência. */
+export interface ApuracaoPessoa {
+  matricula: string
+  competencia: string
+  cod_loja: string
+  cod_marca: string
+  cod_cargo: string
+  /** Base e percentual da regra 5a/5b, antes dos ajustes e campanhas. */
+  base_calculo: number
+  pct_comiss: number
+  detalhamento: { regra: string; descricao: string }[]
+  comissao_atual: number
+  comissao_com_campanha: number
+}
+
 export interface ResultadoSimulacao {
+  /** Ausente em resultados gravados antes da A6-77. */
+  apuracao_por_pessoa?: ApuracaoPessoa[] | null
   comissao_periodo?: ComissaoNoTrecho[]
   conflitos?: ConflitoCampanha[]
   rule_id: string
@@ -178,6 +207,8 @@ export interface ResultadoSimulacao {
   explicacao: string
   observacao?: string
   trilha?: TrilhaChat | null
+  /** Ausente nas simulações anteriores ao A6-93; null quando a meta não passa da venda. */
+  na_meta?: SimulacaoNaMeta | null
 }
 
 export interface FalhaSimulacao {
@@ -234,12 +265,50 @@ export interface CampanhaSalva {
  * o custo simulado passa do orçamento; vai para aprovação mesmo assim, com aviso (decisão do PO, 26/10).
  */
 export type EtapaAprovacao =
-  | 'sem_simulacao' | 'desatualizada' | 'fora_do_orcamento' | 'pronta' | 'enviando' | 'enviada' | 'somente_leitura'
+  | 'sem_simulacao'
+  | 'desatualizada'
+  | 'fora_do_orcamento'
+  | 'pronta'
+  | 'enviando'
+  | 'enviada'
+  | 'somente_leitura'
 
 /** Etapas em que o botão "Enviar para aprovação" funciona. */
 export const ETAPAS_DE_ENVIO: readonly EtapaAprovacao[] = ['pronta', 'fora_do_orcamento']
 
 export type PapelMensagem = 'usuario' | 'agente' | 'resultado' | 'erro' | 'sistema'
+
+export type StatusSolicitacaoChat =
+  'rascunho' | 'enviada' | 'aprovada' | 'reprovada' | 'erro' | string
+
+export type CategoriaSolicitacao = 'CORRECAO' | 'INTERCORRENCIA'
+
+export interface SolicitacaoPeriodoDepois {
+  data_inicio: string
+  data_fim?: string
+  cod_loja?: string
+}
+
+export interface Solicitacao {
+  categoria: CategoriaSolicitacao
+  tipo: string
+  tipo_rotulo?: string | null
+  matricula?: string
+  competencia: string
+  antes?: string | null
+  depois?: string | SolicitacaoPeriodoDepois | null
+  antes_rotulo?: string | null
+  depois_rotulo?: string | null
+  motivo: string
+}
+
+export interface SolicitacaoCorrecaoChat extends Solicitacao {
+  id?: string | number
+  status?: StatusSolicitacaoChat
+  statusEnvio?: 'pendente' | 'enviando' | 'sucesso' | 'erro'
+  erroEnvio?: string | null
+  enviada?: boolean
+}
 
 export interface MensagemChat {
   id: number | string
@@ -251,6 +320,7 @@ export interface MensagemChat {
   criada_em?: string
   resultado?: ResultadoSimulacao
   events?: EventoAgente[]
+  solicitacao?: SolicitacaoCorrecaoChat | null
 }
 
 // Contrato 2.3 (A6-74 e A6-75): histórico de campanhas e sobreposição no período simulado.
