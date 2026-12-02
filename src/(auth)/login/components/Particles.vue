@@ -171,6 +171,45 @@ const PROFILES = {
       floatCount: [0, 0, 0, 25, 50],
     },
   },
+
+  'perfectly-clear-for-the-background': {
+    fixed: {
+      "mode": "grid",
+      "show": "dots",
+      "levels": 14,
+      "scale": 0.5,
+      "octaves": 2,
+      "speed": 1,
+      "angle": 0,
+      "morph": 0.25,
+      "width": 1,
+      "dot": 1.5,
+      "opacity": 0.8,
+      "cell": 40,
+      "amp": 0.1,
+      "camPreset": "top",
+      "pitch": 90,
+      "camY": 2.4,
+      "camZ": 2.5,
+      "zoom": 1,
+      "fly": 0,
+      "xs": 5,
+      "zs": 5,
+      "mouse": "on",
+      "mouseDist": 100,
+      "floatCount": 50,
+      "floatSize": 1,
+      "floatSpeed": 0.1,
+      "floatLinks": "on",
+      "floatLinkDist": 45,
+      "floatLinkWidth": 0.3,
+      "cx": 0.5,
+      "cy": 0.5,
+      "fade": 1,
+      "indexEvery": 4,
+      "seed": 7
+    }
+  }
 }
 
 function getCSSColor(colorVar) {

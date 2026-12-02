@@ -7,10 +7,14 @@ const props = withDefaults(
     placeholder?: string
     // Enquanto a Lana responde ou simula: dá para digitar, mas não para enviar.
     ocupado?: boolean
+    compacto?: boolean
+    realceEspecial?: boolean
   }>(),
   {
     placeholder: 'Descreva sua campanha para a Lana!',
     ocupado: false,
+    compacto: false,
+    realceEspecial: false,
   },
 )
 
@@ -54,7 +58,10 @@ function toggleRecording(): void {
 </script>
 
 <template>
-  <div class="chat-input">
+    <div
+      class="relative z-10 flex items-end gap-3 py-2 pl-5 pr-3 bg-black-bg2 border border-black-bg2 rounded-lg transition-all"
+      :class="[compacto ? 'w-2xl' : 'w-full', realceEspecial && 'bg-black-bg1! shadow-[0_0_var(--blue)] hover:shadow-[0_0_3px_var(--blue)] focus-within:border-blue focus-within:shadow-[0_0_20px_-5px_var(--blue)]!']"
+    >
     <textarea
       ref="campo"
       v-model="message"
@@ -65,7 +72,6 @@ function toggleRecording(): void {
       @input="ajustarAltura"
       @keydown.enter.exact.prevent="handleSend"
     />
-
     <div class="chat-actions">
       <Button
         v-if="!message.trim()"
@@ -73,28 +79,12 @@ function toggleRecording(): void {
         :active="isRecording"
         @click="toggleRecording"
       />
-
       <Button v-else variant="send" :disabled="ocupado" @click="handleSend" />
     </div>
   </div>
 </template>
 
 <style scoped>
-.chat-input {
-  display: flex;
-  min-height: 56px;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px 6px 16px;
-  border-radius: 12px;
-  background-color: var(--color-black-bg2);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 5%);
-  transition: box-shadow 0.2s;
-}
-
-.chat-input:focus-within {
-  box-shadow: 0 0 0 1px rgb(0 180 241 / 40%);
-}
 
 .chat-textarea {
   flex: 1;

@@ -38,7 +38,7 @@ const emit = defineEmits<{
     <i
       v-else
       class="button-icon button-icon--record"
-      :class="props.active ? 'bi bi-mic-fill' : 'bi bi-mic'"
+      :class="props.active ? 'bi bi-mic-fill' : 'bi bi-mic-fill'"
     ></i>
   </button>
 </template>
@@ -70,12 +70,12 @@ const emit = defineEmits<{
 
 .chat-button--send {
   background-color: var(--color-blue);
-  color: var(--color-white-bg1);
+  color: var(--color-black-bg1);
 }
 
 .chat-button--record {
-  background-color: var(--color-black-bg1);
-  color: var(--color-gray-txt3-dark);
+  background-color: var(--blue);
+  color: var(--black-bg1);
   box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
 }
 
@@ -90,10 +90,7 @@ const emit = defineEmits<{
 
 .button-icon {
   font-size: 14px;
-}
-
-.button-icon--send {
-  color: var(--color-white-bg1);
+  color: var(--black-bg1)
 }
 
 .button-icon--record {
