@@ -35,7 +35,7 @@ function enviarAoBackend(usuario: Usuario | null, campos: CamposUsuario): Promis
   const nome = campos.nome.trim()
   if (perfil === '') {
     return Promise.reject(
-      new Error(`perfil vazio: esperava um de GERENTE, SUPERVISOR ou ADMIN, veio "${perfil}"`),
+      new Error(`perfil vazio: esperava um de GERENTE, SUPERVISOR, ADMIN ou AUDITOR, veio "${perfil}"`),
     )
   }
   if (usuario) return updateById(usuario.id, { nome, email, perfil })

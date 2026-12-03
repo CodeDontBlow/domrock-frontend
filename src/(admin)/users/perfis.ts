@@ -16,6 +16,7 @@ export const PERFIS: OpcaoPerfil[] = [
     descricao: 'Aprova campanhas e importa a base do mês',
   },
   { valor: 'ADMIN', rotulo: 'Administrador', descricao: 'Gerencia quem tem acesso ao Camplana' },
+  { valor: 'AUDITOR', rotulo: 'Auditor', descricao: 'Audita campanhas, versões e abre alertas técnicos' },
 ]
 
 /** Ex.: rotuloDoPerfil('ADMIN') -> 'Administrador' */
