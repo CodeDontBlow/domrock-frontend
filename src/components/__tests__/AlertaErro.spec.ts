@@ -25,9 +25,9 @@ describe('AlertaErro.vue / AlertaFeedback', () => {
     })
 
     const root = wrapper.find('[role="alert"]')
-    expect(root.classes()).toContain('border-green')
+    expect(root.classes()).toContain('border-highlight-color')
     const icone = wrapper.find('i')
-    expect(icone.classes()).toContain('text-green')
+    expect(icone.classes()).toContain('text-highlight-color')
     expect(icone.classes()).toContain('bi-check-circle-fill')
     expect(wrapper.text()).toContain('Operação realizada com sucesso!')
   })

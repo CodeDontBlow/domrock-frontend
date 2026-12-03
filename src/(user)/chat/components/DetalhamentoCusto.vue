@@ -78,7 +78,7 @@ const linhas = computed(() => linhasPorAba.value[aba.value])
   gap: 2px;
   padding: 3px;
   border-radius: 8px;
-  background-color: rgb(255 255 255 / 5%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 6%, transparent);
 }
 
 .detalhe-aba {
@@ -86,19 +86,19 @@ const linhas = computed(() => linhasPorAba.value[aba.value])
   border: none;
   border-radius: 6px;
   background: none;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
   cursor: pointer;
 }
 
 .detalhe-aba:hover:not(:disabled) {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
 }
 
 .detalhe-aba--ativa {
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+  background-color: var(--theme-bg1);
+  color: var(--theme-txt-1);
 }
 
 .detalhe-aba:disabled {
@@ -107,13 +107,13 @@ const linhas = computed(() => linhasPorAba.value[aba.value])
 }
 
 .detalhe-aba:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 1px;
 }
 
 .detalhe-nota {
   margin-top: 10px;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-size: 12px;
 }
 
@@ -137,7 +137,7 @@ const linhas = computed(() => linhasPorAba.value[aba.value])
 }
 
 .detalhe-pct {
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-size: 12px;
   text-align: right;
 }
@@ -146,13 +146,13 @@ const linhas = computed(() => linhasPorAba.value[aba.value])
   grid-column: 1 / -1;
   height: 4px;
   border-radius: 999px;
-  background-color: rgb(255 255 255 / 6%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .detalhe-barra {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background-color: var(--color-blue);
+  background-color: var(--highligh-color);
 }
 </style>

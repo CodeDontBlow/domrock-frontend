@@ -94,22 +94,22 @@ function handleCancelar() {
 </script>
 
 <template>
-  <div class="w-full max-w-[800px] font-raleway text-white-txt1 flex flex-col gap-5">
+  <div class="w-full max-w-[800px] font-raleway text-theme-txt-1 flex flex-col gap-5">
     <article
-      class="w-full bg-black-bg1 border-2 border-black-bg2 rounded-[20px] p-6 flex flex-col gap-6 box-border"
+      class="w-full bg-theme-bg1 border-2 border-theme-bg2 rounded-[20px] p-6 flex flex-col gap-6 box-border"
       aria-labelledby="titulo-solicitacao-base"
     >
       <!-- Cabeçalho -->
       <header class="flex justify-between items-center gap-4">
         <div class="flex items-center gap-2.5">
-          <i class="bi bi-database-exclamation text-[20px] text-blue" aria-hidden="true" />
-          <h3 id="titulo-solicitacao-base" class="m-0 text-highlight-1 font-medium text-white-txt1">
+          <i class="bi bi-database-exclamation text-[20px] text-highligh-color" aria-hidden="true" />
+          <h3 id="titulo-solicitacao-base" class="m-0 text-highlight-1 font-medium text-theme-txt-1">
             Solicitação de Correção de Dados
           </h3>
         </div>
 
         <div
-          class="inline-flex items-center px-2.5 py-[3px] rounded-full bg-blue/15 text-blue font-inconsolata text-metadata font-normal whitespace-nowrap"
+          class="inline-flex items-center px-2.5 py-[3px] rounded-full bg-highligh-color/15 text-highligh-color font-inconsolata text-metadata font-normal whitespace-nowrap"
         >
           <span>Feito com Lana</span>
         </div>
@@ -121,14 +121,14 @@ function handleCancelar() {
         aria-label="Comparação de valores"
       >
         <div class="flex flex-col gap-1">
-          <span class="font-inconsolata text-label text-gray-txt3-dark uppercase"
+          <span class="font-inconsolata text-label text-theme-txt3 uppercase"
             >VALOR ANTERIOR</span
           >
-          <p class="m-0 text-body text-white-txt1">{{ valorAnteriorExibicao }}</p>
+          <p class="m-0 text-body text-theme-txt-1">{{ valorAnteriorExibicao }}</p>
         </div>
 
         <div
-          class="flex justify-center items-center text-gray-txt3-dark text-[20px]"
+          class="flex justify-center items-center text-theme-txt3 text-[20px]"
           aria-hidden="true"
         >
           <i class="bi bi-arrow-right hidden sm:block" />
@@ -136,14 +136,14 @@ function handleCancelar() {
         </div>
 
         <div class="flex flex-col gap-1">
-          <span class="font-inconsolata text-label text-gray-txt3-dark uppercase"
+          <span class="font-inconsolata text-label text-theme-txt3 uppercase"
             >VALOR APÓS MUDANÇA</span
           >
-          <p class="m-0 text-body text-white-txt1">{{ valorDepoisExibicao }}</p>
+          <p class="m-0 text-body text-theme-txt-1">{{ valorDepoisExibicao }}</p>
         </div>
       </section>
 
-      <hr class="border-0 border-t-2 border-black-bg2 m-0" />
+      <hr class="border-0 border-t-2 border-theme-bg2 m-0" />
 
       <!-- Conteúdo detalhado: Tipo, Matrículas, Competência e Motivo -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -152,22 +152,22 @@ function handleCancelar() {
           <!-- Tipo -->
           <div class="flex flex-col gap-1">
             <div class="flex items-center gap-1.5">
-              <i class="bi bi-card-text text-[15px] text-gray-txt3-dark" aria-hidden="true" />
-              <span class="font-inconsolata text-label text-gray-txt3-dark uppercase">TIPO</span>
+              <i class="bi bi-card-text text-[15px] text-theme-txt3" aria-hidden="true" />
+              <span class="font-inconsolata text-label text-theme-txt3 uppercase">TIPO</span>
             </div>
-            <span class="text-body text-white-txt1">{{ tipoExibicao }}</span>
+            <span class="text-body text-theme-txt-1">{{ tipoExibicao }}</span>
           </div>
 
           <!-- Matrícula -->
           <div class="flex flex-col gap-1">
             <div class="flex items-center gap-1.5">
-              <i class="bi bi-person-video text-[15px] text-gray-txt3-dark" aria-hidden="true" />
-              <span class="font-inconsolata text-label text-gray-txt3-dark uppercase"
+              <i class="bi bi-person-video text-[15px] text-theme-txt3" aria-hidden="true" />
+              <span class="font-inconsolata text-label text-theme-txt3 uppercase"
                 >MATRÍCULA</span
               >
             </div>
             <div class="flex flex-wrap items-center gap-4">
-              <span v-if="matricula" class="text-body text-white-txt1 font-inconsolata">
+              <span v-if="matricula" class="text-body text-theme-txt-1 font-inconsolata">
                 {{ matricula }}
               </span>
             </div>
@@ -176,20 +176,20 @@ function handleCancelar() {
           <!-- Competência -->
           <div class="flex flex-col gap-1">
             <div class="flex items-center gap-1.5">
-              <i class="bi bi-card-text text-[15px] text-gray-txt3-dark" aria-hidden="true" />
-              <span class="font-inconsolata text-label text-gray-txt3-dark uppercase"
+              <i class="bi bi-card-text text-[15px] text-theme-txt3" aria-hidden="true" />
+              <span class="font-inconsolata text-label text-theme-txt3 uppercase"
                 >COMPETÊNCIA</span
               >
             </div>
-            <span class="text-body text-white-txt1 font-inconsolata">{{ competencia }}</span>
+            <span class="text-body text-theme-txt-1 font-inconsolata">{{ competencia }}</span>
           </div>
         </div>
 
         <!-- Coluna da Direita: Motivo / Textarea -->
         <div class="flex flex-col gap-2">
           <div class="flex flex-col gap-1">
-            <span class="text-body text-white-txt1">MOTIVO</span>
-            <span class="font-inconsolata text-body text-gray-txt3-dark"
+            <span class="text-body text-theme-txt-1">MOTIVO</span>
+            <span class="font-inconsolata text-body text-theme-txt3"
               >Clique na caixa de texto para alterar a descrição</span
             >
           </div>
@@ -198,7 +198,7 @@ function handleCancelar() {
             <textarea
               v-model="motivoEditado"
               rows="4"
-              class="w-full box-border min-h-[110px] p-3 bg-black-bg2 rounded-[10px] font-inconsolata text-body text-gray-txt2-dark resize-y focus:outline focus:outline-gray-txt2 focus:text-white-txt1"
+              class="w-full box-border min-h-[110px] p-3 bg-theme-bg2 rounded-[10px] font-inconsolata text-body text-theme-txt2 resize-y focus:outline focus:outline-theme-txt2 focus:text-theme-txt-1"
               aria-label="Descrição do motivo da correção"
               :disabled="statusEfetivo === 'enviada' || statusEfetivo === 'aprovada'"
               @input="salvarMotivo"
@@ -211,7 +211,7 @@ function handleCancelar() {
       <!-- Status da Solicitação (aparece somente depois do usuário pedir para abrir a solicitação) -->
       <div
         v-if="statusEfetivo === 'enviada'"
-        class="status-solicitacao status-enviada flex items-center gap-3 bg-black-bg2 px-4 py-1.5 rounded border-l-3 border-orange"
+        class="status-solicitacao status-enviada flex items-center gap-3 bg-theme-bg2 px-4 py-1.5 rounded border-l-3 border-orange"
       >
         <i class="bi bi-clock-history text-orange text-[16px]" aria-hidden="true" />
         <p class="text-orange text-label m-0">
@@ -221,15 +221,15 @@ function handleCancelar() {
 
       <div
         v-else-if="statusEfetivo === 'aprovada'"
-        class="status-solicitacao status-aprovada flex items-center gap-3 bg-black-bg2 px-4 py-1.5 rounded border-l-3 border-blue"
+        class="status-solicitacao status-aprovada flex items-center gap-3 bg-theme-bg2 px-4 py-1.5 rounded border-l-3 border-highligh-color"
       >
-        <i class="bi bi-check-circle-fill text-blue text-[16px]" aria-hidden="true" />
-        <p class="text-blue text-label m-0">Solicitação aprovada e aplicada!</p>
+        <i class="bi bi-check-circle-fill text-highligh-color text-[16px]" aria-hidden="true" />
+        <p class="text-highligh-color text-label m-0">Solicitação aprovada e aplicada!</p>
       </div>
 
       <div
         v-else-if="statusEfetivo === 'erro'"
-        class="status-solicitacao status-erro flex items-center gap-3 bg-black-bg2 px-4 py-1.5 rounded border-l-3 border-red"
+        class="status-solicitacao status-erro flex items-center gap-3 bg-theme-bg2 px-4 py-1.5 rounded border-l-3 border-red"
       >
         <i class="bi bi-exclamation-triangle-fill text-red text-[16px]" aria-hidden="true" />
         <p class="text-red text-label m-0">{{ erro || 'Erro ao processar a solicitação.' }}</p>
@@ -242,7 +242,7 @@ function handleCancelar() {
       >
         <button
           type="button"
-          class="btn-acao btn-cancelar flex-1 w-full sm:w-auto py-2 px-5 rounded-full font-raleway text-body font-medium text-center cursor-pointer transition-colors bg-transparent border border-gray-txt2-dark text-gray-txt2-dark hover:bg-white/5 hover:border-white-txt1 hover:text-white-txt1"
+          class="btn-acao btn-cancelar flex-1 w-full sm:w-auto py-2 px-5 rounded-full font-raleway text-body font-medium text-center cursor-pointer transition-colors bg-transparent border border-theme-txt2 text-theme-txt2 hover:bg-theme-txt-1/5 hover:border-theme-txt-1 hover:text-theme-txt-1"
           @click="handleCancelar"
         >
           Desistir
@@ -250,7 +250,7 @@ function handleCancelar() {
 
         <button
           type="button"
-          class="btn-acao btn-solicitar flex-1 w-full sm:w-auto py-2 px-5 rounded-full font-raleway text-body font-semibold text-center transition-all bg-blue border border-blue text-black-bg1 cursor-pointer hover:brightness-110"
+          class="btn-acao btn-solicitar flex-1 w-full sm:w-auto py-2 px-5 rounded-full font-raleway text-body font-semibold text-center transition-all bg-highligh-color border border-highligh-color text-theme-bg1 cursor-pointer hover:brightness-110"
           @click="handleSolicitar"
         >
           Confirmar

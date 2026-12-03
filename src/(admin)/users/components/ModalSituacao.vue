@@ -47,7 +47,7 @@ async function enviar() {
     <div class="flex gap-[15px]">
       <BotaoTexto variante="vazado" class="flex-1" @click="emit('fechar')">Cancelar</BotaoTexto>
       <BotaoTexto
-        :cor="desativando ? 'vermelho' : 'verde'"
+        :cor="desativando ? 'vermelho' : 'highlight'"
         class="flex-1"
         :disabled="enviando"
         @click="enviar"

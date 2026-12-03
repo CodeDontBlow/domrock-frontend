@@ -130,7 +130,7 @@ function avancar() {
   width: 100%;
   min-width: 0;
   font-family: var(--font-raleway);
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
 }
 
 .carrossel-header {
@@ -146,7 +146,7 @@ function avancar() {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
@@ -159,7 +159,7 @@ function avancar() {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  border: 1px solid var(--color-gray-txt3-dark);
+  border: 1px solid var(--color-theme-txt3);
   border-radius: 2px;
   font-size: 12px;
 }
@@ -199,7 +199,7 @@ function avancar() {
 
 .campanha-card--selecionavel:hover :deep(.approval-card),
 .campanha-card--selecionavel:focus-visible :deep(.approval-card) {
-  border-color: var(--color-blue);
+  border-color: var(--color-highlight-color);
 }
 
 .carrossel-seta {
@@ -209,10 +209,10 @@ function avancar() {
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--color-gray-txt3-dark);
+  border: 1px solid var(--color-theme-txt3);
   border-radius: 8px;
-  background-color: var(--color-black-bg2);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg2);
+  color: var(--color-theme-txt1);
   font-size: 18px;
   cursor: pointer;
   transition:
@@ -221,8 +221,8 @@ function avancar() {
 }
 
 .carrossel-seta:hover:not(:disabled) {
-  border-color: var(--color-blue);
-  background-color: var(--color-black-bg1);
+  border-color: var(--color-highlight-color);
+  background-color: var(--color-theme-bg1);
 }
 
 .carrossel-seta:disabled {

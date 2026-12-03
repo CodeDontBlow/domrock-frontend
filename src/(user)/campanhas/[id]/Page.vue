@@ -251,7 +251,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
   text-decoration: none;
@@ -259,7 +259,7 @@ watch(
 }
 
 .voltar-link:hover {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
 }
 
 .estado-carregando,
@@ -268,7 +268,7 @@ watch(
   align-items: center;
   justify-content: center;
   padding: 80px 0;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 15px;
 }
@@ -289,7 +289,7 @@ watch(
 }
 
 .detalhe-titulo {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-forum);
   font-size: 28px;
   font-weight: 400;
@@ -308,7 +308,7 @@ watch(
   display: flex;
   align-items: center;
   gap: 5px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
 }
@@ -324,7 +324,7 @@ watch(
   border: none;
   border-bottom: 2px solid transparent;
   background: none;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 14px;
   cursor: pointer;
@@ -335,17 +335,17 @@ watch(
 }
 
 .aba--ativa {
-  color: var(--color-white-txt1);
-  border-bottom-color: var(--color-blue);
+  color: var(--color-theme-txt1);
+  border-bottom-color: var(--color-highlight-color);
   font-weight: 600;
 }
 
 .aba:hover:not(.aba--ativa) {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
 }
 
 .aba:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-highlight-color);
   outline-offset: -2px;
 }
 
@@ -361,7 +361,7 @@ watch(
 }
 
 .secao-titulo {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-forum);
   font-size: 20px;
   font-weight: 400;
@@ -381,17 +381,17 @@ watch(
   gap: 4px;
   padding: 12px;
   border-radius: 8px;
-  background-color: var(--color-black-bg2);
+  background-color: var(--color-theme-bg2);
 }
 
 .param-label {
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 12px;
 }
 
 .param-valor {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-inconsolata);
   font-size: 14px;
 }
@@ -408,24 +408,24 @@ watch(
   gap: 4px;
   padding: 14px;
   border-radius: 8px;
-  background-color: var(--color-black-bg2);
+  background-color: var(--color-theme-bg2);
 }
 
 .card-label {
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 12px;
 }
 
 .card-valor {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-inconsolata);
   font-size: 18px;
   font-weight: 700;
 }
 
 .resultado-explicacao {
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 14px;
   font-style: italic;
@@ -433,7 +433,7 @@ watch(
 }
 
 .sem-dados {
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 14px;
   padding: 40px 0;
@@ -444,7 +444,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-blue);
+  color: var(--color-highlight-color);
   font-family: var(--font-raleway);
   font-size: 14px;
   text-decoration: none;
@@ -459,7 +459,7 @@ watch(
   padding: 10px 14px;
   border-radius: 6px;
   box-shadow: inset 3px 0 0 var(--color-red);
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
   font-size: 14px;
 }
@@ -479,7 +479,7 @@ watch(
 .th {
   padding: 10px 14px;
   text-align: left;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 12px;
   font-weight: 600;
@@ -491,7 +491,7 @@ watch(
 
 .td {
   padding: 12px 14px;
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
   font-size: 14px;
   border-bottom: 1px solid rgb(255 255 255 / 5%);

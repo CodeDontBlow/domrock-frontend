@@ -132,7 +132,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 .modal {
   width: 100%;
   max-width: 420px;
-  background-color: var(--color-black-bg2);
+  background-color: var(--color-theme-bg2);
   border-radius: 12px;
   padding: 24px;
   display: flex;
@@ -141,7 +141,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .modal-titulo {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-forum);
   font-size: 22px;
   font-weight: 400;
@@ -155,7 +155,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .campo-label {
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
 }
@@ -165,8 +165,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   padding: 10px 12px;
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 6px;
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
   font-size: 15px;
   outline: none;
@@ -174,7 +174,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .campo-input:focus {
-  border-color: var(--color-blue);
+  border-color: var(--color-highlight-color);
 }
 
 .campo-input--erro {
@@ -206,13 +206,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .btn--primario {
-  background-color: var(--color-blue);
-  color: var(--color-black-bg1);
+  background-color: var(--color-highlight-color);
+  color: var(--color-theme-bg1);
 }
 
 .btn--secundario {
   background-color: rgb(255 255 255 / 8%);
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
 }
 
 .btn:hover {
@@ -220,7 +220,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-highlight-color);
   outline-offset: 2px;
 }
 </style>

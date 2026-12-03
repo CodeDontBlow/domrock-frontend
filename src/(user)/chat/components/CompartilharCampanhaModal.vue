@@ -146,29 +146,29 @@ function publicar(): void {
   font-family: var(--font-inconsolata);
   font-size: 14px;
   font-weight: 400;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
 }
 
 .campo-nome-input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid rgb(255 255 255 / 15%);
+  border: 1px solid color-mix(in srgb, var(--theme-txt-1) 15%, transparent);
   border-radius: 6px;
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+  background-color: var(--theme-bg1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
   font-size: 14px;
 }
 
 .campo-nome-input:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: -1px;
 }
 
 .modal-explicacao,
 .modal-sucesso-texto,
 .modal-sucesso-link {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
   font-size: 16px;
   font-weight: 400;
@@ -177,26 +177,26 @@ function publicar(): void {
 }
 
 .modal-sucesso-texto em {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-style: italic;
   font-weight: 400;
 }
 
 .link-campanhas {
-  color: var(--color-blue);
+  color: var(--highligh-color);
   text-decoration: underline;
   cursor: pointer;
 }
 
 .modal-conferencia {
-  border: 1px solid rgb(255 255 255 / 8%);
+  border: 1px solid color-mix(in srgb, var(--theme-txt-1) 10%, transparent);
   border-radius: 6px;
   padding: 10px 12px;
-  background-color: var(--color-black-bg1);
+  background-color: var(--theme-bg1);
 }
 
 .modal-conferencia-sumario {
-  color: var(--color-blue);
+  color: var(--highligh-color);
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
@@ -214,14 +214,14 @@ function publicar(): void {
   align-items: center;
   gap: 10px;
   padding: 10px;
-  background-color: var(--color-black-bg2);
+  background-color: var(--theme-bg2);
   border: none;
   border-left: 2px solid var(--color-red);
   border-radius: 3px;
   font-family: var(--font-inconsolata);
   font-size: 14px;
   font-weight: 400;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   line-height: 1.4;
 }
 
@@ -278,29 +278,29 @@ function publicar(): void {
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--color-white-txt1);
+  outline: 2px solid var(--theme-txt-1);
   outline-offset: 2px;
 }
 
 .btn--cancelar,
 .btn--fechar {
-  border: 1px solid var(--color-gray-txt3-dark);
+  border: 1px solid var(--theme-txt3);
   background: transparent;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
 }
 
 .btn--cancelar:hover:not(:disabled),
 .btn--fechar:hover:not(:disabled) {
-  background-color: rgb(255 255 255 / 5%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 5%, transparent);
 }
 
 .btn--azul {
-  border: 1px solid var(--color-blue);
-  background-color: var(--color-blue);
-  color: var(--color-black-bg1);
+  border: 1px solid var(--highligh-color);
+  background-color: var(--highligh-color);
+  color: var(--theme-bg1);
 }
 
 .btn--azul:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--color-blue) 85%, white);
+  background-color: color-mix(in srgb, var(--highligh-color) 85%, var(--theme-txt-1));
 }
 </style>

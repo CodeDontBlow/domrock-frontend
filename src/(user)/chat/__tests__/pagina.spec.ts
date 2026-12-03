@@ -11,6 +11,25 @@ vi.mock('@/services/auth', () => ({ usuarioLogado: () => ({ nome: 'Gabriela' }) 
 vi.mock('vue-router', () => ({ useRoute: () => ({ query: {} }) }))
 
 describe('página do chat', () => {
+  it('mantém partículas e glow dentro da camada do estado vazio', () => {
+    const pinia = createPinia()
+    setActivePinia(pinia)
+    const chat = useChatStore()
+    chat.mensagens = []
+
+    const pagina = mount(ChatPage, {
+      global: {
+        plugins: [pinia],
+        stubs: { Particles: { template: '<div class="topo-bg" />' } },
+      },
+    })
+
+    const camada = pagina.find('.chat-page')
+    expect(camada.classes()).toContain('empty-state')
+    expect(camada.find('.topo-bg').exists()).toBe(true)
+    expect(camada.find('.glow-backdrop').exists()).toBe(true)
+  })
+
   it('mostra a etapa do job que o backend informa enquanto simula (A6-66)', () => {
     const pinia = createPinia()
     setActivePinia(pinia)
@@ -108,7 +127,12 @@ describe('página do chat', () => {
     chat.mensagens = [{ id: 10, chave: 'b-10', papel: 'usuario', texto: 'Campanha 12' }]
     const spyNova = vi.spyOn(chat, 'novaConversa')
 
-    mount(ChatPage, { global: { plugins: [pinia] } })
+    mount(ChatPage, {
+      global: {
+        plugins: [pinia],
+        stubs: { Particles: { template: '<div class="topo-bg" />' } },
+      },
+    })
 
     expect(spyNova).toHaveBeenCalled()
   })

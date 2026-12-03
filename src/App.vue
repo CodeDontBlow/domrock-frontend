@@ -1,5 +1,19 @@
 <script setup lang="ts">
-import Sidebar from './components/Sidebar.vue'
+import { storeToRefs } from 'pinia'
+import { watch } from 'vue'
+import { logosFull } from '@/assets/logos'
+import { useTemaStore } from '@/stores/tema'
+
+const { corDestaque } = storeToRefs(useTemaStore())
+
+watch(
+  corDestaque,
+  (cor) => {
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
+    if (favicon) favicon.href = logosFull[cor]
+  },
+  { immediate: true },
+)
 </script>
 
 <template>

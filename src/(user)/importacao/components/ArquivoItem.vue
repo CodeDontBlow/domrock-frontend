@@ -14,21 +14,21 @@ const emit = defineEmits<{ remover: [] }>()
 </script>
 
 <template>
-  <div class="flex items-center gap-3 rounded-[5px] bg-black-bg1 px-4 py-3">
+  <div class="flex items-center gap-3 rounded-[5px] bg-theme-bg1 px-4 py-3">
     <i
-      class="bi bi-file-earmark-spreadsheet text-[20px] leading-5 text-green"
+      class="bi bi-file-earmark-spreadsheet text-[20px] leading-5 text-highlight-color"
       aria-hidden="true"
     ></i>
-    <span class="min-w-0 flex-1 truncate font-label text-[14px] text-white-txt1">{{
+    <span class="min-w-0 flex-1 truncate font-label text-[14px] text-theme-txt1">{{
       props.nome
     }}</span>
-    <span class="font-label text-[12px] font-light! whitespace-nowrap text-gray-txt3-dark">
+    <span class="font-label text-[12px] font-light! whitespace-nowrap text-theme-txt3">
       {{ formatarTamanho(props.tamanho) }}
     </span>
     <button
       v-if="props.podeRemover"
       type="button"
-      class="flex size-5 items-center justify-center rounded-[3px] text-gray-txt3-dark transition-colors hover:text-white-txt1 focus-visible:outline-2 focus-visible:outline-blue"
+      class="flex size-5 items-center justify-center rounded-[3px] text-theme-txt3 transition-colors hover:text-theme-txt1 focus-visible:outline-2 focus-visible:outline-highlight-color"
       :aria-label="`Remover ${props.nome}`"
       @click="emit('remover')"
     >

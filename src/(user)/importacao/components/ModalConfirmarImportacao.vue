@@ -48,7 +48,7 @@ const aviso = computed(() =>
         :key="lote.competencia ?? 'comissao'"
         class="flex flex-col gap-2.5"
       >
-        <h4 v-if="props.lotes.length > 1" class="font-label text-[14px] text-gray-txt3-dark">
+        <h4 v-if="props.lotes.length > 1" class="font-label text-[14px] text-theme-txt3">
           {{ formatarCompetencia(lote.competencia) }}
         </h4>
         <ArquivoItem

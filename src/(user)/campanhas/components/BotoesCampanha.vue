@@ -63,23 +63,23 @@ const emit = defineEmits<{
 }
 
 .btn--primario {
-  background-color: var(--color-blue);
-  color: var(--color-black-bg1);
+  background-color: var(--highligh-color);
+  color: var(--theme-bg1);
 }
 
 .btn--secundario {
-  background-color: rgb(255 255 255 / 10%);
-  color: var(--color-white-txt1);
+  background-color: color-mix(in srgb, var(--theme-txt1) 15%);
+  color: var(--theme-txt1);
 }
 
 .btn--perigo {
-  background-color: rgb(240 98 96 / 15%);
+  background-color: color-mix(in srgb, var(--color-red) 15%);
   color: var(--color-red);
 }
 
 .btn:disabled {
-  background-color: rgb(255 255 255 / 6%);
-  color: var(--color-gray-txt3-dark);
+  background-color: color-mix(in srgb, var(--theme-txt3) 15%);
+  color: var(--theme-txt3);
   cursor: not-allowed;
 }
 
@@ -88,7 +88,7 @@ const emit = defineEmits<{
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 </style>

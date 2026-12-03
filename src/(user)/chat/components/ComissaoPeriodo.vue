@@ -116,7 +116,7 @@ function periodoCampanha(item: HistoricoComissaoTrecho): string {
   margin-bottom: 8px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
 }
 
 .rolagem {
@@ -141,15 +141,15 @@ td {
 /* Cabeçalho sem fundo próprio, marcado apenas com a borda de baixo (Leo, 28/10) */
 th {
   border: none;
-  border-bottom: 1px solid var(--color-gray-txt3-dark);
-  color: var(--color-white-txt1);
+  border-bottom: 1px solid var(--theme-txt3);
+  color: var(--theme-txt-1);
   font-weight: 600;
   font-size: 12px;
 }
 
 td {
-  border: 1px solid var(--color-gray-txt3-dark);
-  color: var(--color-white-txt1);
+  border: 1px solid var(--theme-txt3);
+  color: var(--theme-txt-1);
   font-size: 13px;
 }
 
@@ -181,7 +181,7 @@ td {
 
 summary {
   cursor: pointer;
-  color: var(--color-blue);
+  color: var(--highligh-color);
   font-weight: 500;
 }
 
@@ -193,19 +193,19 @@ summary {
 
 .historico-item + .historico-item {
   margin-top: 6px;
-  border-top: 1px dashed rgb(255 255 255 / 10%);
+  border-top: 1px dashed color-mix(in srgb, var(--theme-txt-1) 12%, transparent);
 }
 
 .historico-nome {
   font-weight: 600;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
 }
 
 .historico-efeito,
 .historico-periodo,
 .historico-aprovacao,
 .historico-justificativa {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   margin-top: 2px;
 }
 </style>

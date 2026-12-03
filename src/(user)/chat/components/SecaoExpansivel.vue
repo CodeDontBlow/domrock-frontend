@@ -61,7 +61,7 @@ function aoTerminarTransicao(evento: TransitionEvent): void {
 
 <style scoped>
 .secao {
-  border-top: 1px solid rgb(255 255 255 / 7%);
+  border-top: 1px solid color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .secao--discreta {
@@ -76,7 +76,7 @@ function aoTerminarTransicao(evento: TransitionEvent): void {
   padding: 12px 0;
   border: none;
   background: none;
-  color: var(--color-white-txt2);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 14px;
   font-weight: 500;
@@ -87,16 +87,16 @@ function aoTerminarTransicao(evento: TransitionEvent): void {
 .secao--discreta .secao-titulo {
   width: auto;
   padding: 4px 0;
-  color: var(--color-blue);
+  color: var(--highligh-color);
   font-weight: 400;
 }
 
 .secao-titulo:hover {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
 }
 
 .secao-titulo:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 

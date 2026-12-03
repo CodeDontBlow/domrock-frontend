@@ -374,9 +374,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   display: flex;
   flex-direction: column;
   width: min(420px, 100vw);
-  background-color: var(--color-black-bg2);
-  border-left: 1px solid var(--color-gray-txt3-dark);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg1);
+  border-left: 1px solid var(--color-theme-txt3);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
   transition: width 0.25s ease;
 }
@@ -410,14 +410,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   border: none;
   border-radius: 4px;
   background: none;
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-size: 16px;
   cursor: pointer;
 }
 
 .painel-icone:hover,
 .painel-icone:focus-visible {
-  background-color: var(--color-black-bg1);
+  background-color: var(--color-theme-bg1);
 }
 
 .painel-corpo {
@@ -435,7 +435,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 /* Resumo */
 .metadado {
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-metadata);
   line-height: var(--text-metadata--line-height);
@@ -462,7 +462,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 .resumo-descricao {
   margin: 10px 0 0;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-size: var(--text-label);
   line-height: 1.5;
   font-style: italic;
@@ -487,9 +487,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   gap: 8px;
   margin-top: 20px;
   padding: 8px 12px;
-  border: 1px solid var(--color-blue);
+  border: 1px solid var(--color-highlight-color);
   border-radius: 999px;
-  color: var(--color-blue);
+  color: var(--color-highlight-color);
   font-size: var(--text-label);
   font-weight: 600;
   text-decoration: none;
@@ -498,7 +498,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 .link-chat:hover,
 .link-chat:focus-visible {
-  background-color: var(--color-black-bg1);
+  background-color: var(--color-theme-bg1);
 }
 
 /* Blocos */
@@ -515,7 +515,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 .bloco-ajuda {
   margin: 0 0 10px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-size: var(--text-label);
   line-height: 1.5;
 }
@@ -544,7 +544,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   gap: 4px;
   margin: 8px 0 0;
   padding: 0 0 0 18px;
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-size: var(--text-label);
   line-height: 1.5;
 }
@@ -557,7 +557,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 }
 
 .acrescimos dt {
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-metadata);
 }
@@ -575,7 +575,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 .acrescimos-total dt,
 .acrescimos-total dd {
-  color: var(--color-blue);
+  color: var(--color-highlight-color);
 }
 
 .chips {
@@ -593,8 +593,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   gap: 4px;
   padding: 2px 8px;
   border-radius: 3px;
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-inconsolata);
   font-size: var(--text-metadata);
   line-height: var(--text-metadata--line-height);
@@ -603,19 +603,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 .chip--botao {
   flex-shrink: 0;
-  border: 1px solid var(--color-gray-txt3-dark);
+  border: 1px solid var(--color-theme-txt3);
   cursor: pointer;
   transition: border-color 0.2s ease;
 }
 
 .chip--botao:hover,
 .chip--botao:focus-visible {
-  border-color: var(--color-blue);
+  border-color: var(--color-highlight-color);
 }
 
 .chip--ativo {
-  border-color: var(--color-blue);
-  color: var(--color-blue);
+  border-color: var(--color-highlight-color);
+  color: var(--color-highlight-color);
 }
 
 .interferencias {
@@ -636,7 +636,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 .interferencia-descricao {
   overflow: hidden;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-size: var(--text-label);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -652,10 +652,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   width: 100%;
   box-sizing: border-box;
   padding: 8px 44px 8px 10px;
-  border: 1px solid var(--color-gray-txt3-dark);
+  border: 1px solid var(--color-theme-txt3);
   border-radius: 4px;
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg2);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
   font-size: var(--text-label);
   resize: vertical;
@@ -663,7 +663,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 .comentario textarea:focus {
   outline: none;
-  border-color: var(--color-blue);
+  border-color: var(--color-highlight-color);
 }
 
 .comentario-enviar {
@@ -678,13 +678,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   padding: 0;
   border: none;
   border-radius: 3px;
-  background-color: var(--color-gray-txt3-dark);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-txt3);
+  color: var(--color-theme-txt1);
   cursor: pointer;
 }
 
 .comentario-enviar:not(:disabled):hover {
-  background-color: var(--color-blue);
+  background-color: var(--color-highlight-color);
 }
 
 .comentario-enviar:disabled {
@@ -697,7 +697,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   display: flex;
   gap: 10px;
   padding: 14px 20px 18px;
-  border-top: 1px solid var(--color-gray-txt3-dark);
+  border-top: 1px solid var(--color-theme-txt3);
 }
 
 .acao {
@@ -729,14 +729,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 }
 
 .acao--resimular {
-  border: 1px solid var(--color-blue);
+  border: 1px solid var(--color-highlight-color);
   background: none;
-  color: var(--color-blue);
+  color: var(--color-highlight-color);
 }
 
 .acao--aprovar {
-  border: 1px solid var(--color-blue);
-  background-color: var(--color-blue);
+  border: 1px solid var(--color-highlight-color);
+  background-color: var(--color-highlight-color);
   color: var(--color-black-txt1);
 }
 

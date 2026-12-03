@@ -171,7 +171,7 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
 </script>
 
 <template>
-  <main class="page text-white-txt1 font-raleway">
+  <main class="page text-theme-txt1 font-raleway">
     <!-- Seção de Introdução com Título, Abas e Banner Informativo -->
     <section class="intro-section">
       <header class="page-header">
@@ -182,7 +182,7 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
 
       <!-- Menu de Abas Superior (Figma 1009:5179 e 1009:5547) -->
       <nav
-        class="abas-navegacao flex items-center gap-4 max-sm:gap-2 border-b-2 border-black-bg2"
+        class="abas-navegacao flex items-center gap-4 max-sm:gap-2 border-b-2 border-theme-bg2"
         aria-label="Visualizações da fila de alterações"
       >
         <button
@@ -190,8 +190,8 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
           class="aba-btn py-2.5 px-5 max-sm:py-2 max-sm:px-3 bg-transparent border-0 border-b-2 -mb-[2px] font-raleway text-body max-sm:text-label cursor-pointer transition-colors duration-150"
           :class="
             visualizacaoAtiva === 'correcao'
-              ? 'aba-btn--ativo text-white-txt1 border-b-blue font-semibold'
-              : 'text-gray-txt2-dark border-b-transparent hover:text-white-txt1 font-medium'
+              ? 'aba-btn--ativo text-theme-txt1 border-b-highlight-color font-semibold'
+              : 'text-theme-txt2 border-b-transparent hover:text-theme-txt1 font-medium'
           "
           :aria-selected="visualizacaoAtiva === 'correcao'"
           @click="alternarVisualizacao('correcao')"
@@ -204,8 +204,8 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
           class="aba-btn py-2.5 px-5 max-sm:py-2 max-sm:px-3 bg-transparent border-0 border-b-2 -mb-[2px] font-raleway text-body max-sm:text-label cursor-pointer transition-colors duration-150"
           :class="
             visualizacaoAtiva === 'intercorrencia'
-              ? 'aba-btn--ativo text-white-txt1 border-b-blue font-semibold'
-              : 'text-gray-txt2-dark border-b-transparent hover:text-white-txt1 font-medium'
+              ? 'aba-btn--ativo text-theme-txt1 border-b-highlight-color font-semibold'
+              : 'text-theme-txt2 border-b-transparent hover:text-theme-txt1 font-medium'
           "
           :aria-selected="visualizacaoAtiva === 'intercorrencia'"
           @click="alternarVisualizacao('intercorrencia')"
@@ -217,7 +217,7 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
       <!-- Banner de Aviso/Notificação Informativo (Figma 1009:5180) -->
       <div class="notice-section">
         <aside
-          class="aviso-banner flex items-center max-sm:items-start gap-2.5 max-sm:gap-2 w-full min-w-0 py-2.5 px-3.5 box-border rounded-[5px] bg-black-bg2 border-l-[3px] border-l-blue text-white-txt1 font-raleway"
+          class="aviso-banner flex items-center max-sm:items-start gap-2.5 max-sm:gap-2 w-full min-w-0 py-2.5 px-3.5 box-border rounded-[5px] bg-theme-bg2 border-l-[3px] border-l-highlight-color text-theme-txt1 font-raleway"
           role="status"
         >
           <p
@@ -225,12 +225,12 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
             class="aviso-texto m-0 text-body max-sm:text-label leading-snug font-normal"
           >
             Você está visualizando as solicitações de
-            <strong class="text-blue font-extrabold">Correção da Base</strong>. Para ver as
+            <strong class="text-highlight-color font-extrabold">Correção da Base</strong>. Para ver as
             intercorrências, navegue pelo menu acima.
           </p>
           <p v-else class="aviso-texto m-0 text-body max-sm:text-label leading-snug font-normal">
             Você está visualizando as solicitações de
-            <strong class="text-blue font-extrabold">Abertura de Intercorrência</strong>. Para ver
+            <strong class="text-highlight-color font-extrabold">Abertura de Intercorrência</strong>. Para ver
             as correções da base, navegue pelo menu acima.
           </p>
         </aside>
@@ -238,7 +238,7 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
     </section>
 
     <!-- Estado de Carregamento Geral -->
-    <p v-if="carregando" class="estado-fila text-gray-txt2-dark py-6">Carregando solicitações…</p>
+    <p v-if="carregando" class="estado-fila text-theme-txt2 py-6">Carregando solicitações…</p>
 
     <!-- Estado de Erro de Carga Geral -->
     <div
@@ -249,7 +249,7 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
       <span class="text-red">{{ erroCarregamento }}</span>
       <button
         type="button"
-        class="w-fit px-4 py-2 bg-blue text-black-bg1 font-semibold rounded-full hover:brightness-110 cursor-pointer"
+        class="w-fit px-4 py-2 bg-highlight-color text-theme-bg1 font-semibold rounded-full hover:brightness-110 cursor-pointer"
         @click="carregarDados"
       >
         Tentar novamente
@@ -262,14 +262,14 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
         <header class="section-header">
           <div class="flex gap-3 items-center">
             <h2
-              class="m-0 mb-2 font-extrabold text-header-2 max-sm:text-header-3 leading-tight text-white-txt1"
+              class="m-0 mb-2 font-extrabold text-header-2 max-sm:text-header-3 leading-tight text-theme-txt1"
             >
               {{
                 visualizacaoAtiva === 'correcao' ? 'Correção da Base' : 'Abertura de Intercorrência'
               }}
             </h2>
             <p
-              class="section-subtitle m-0 mb-1.5 text-body max-sm:text-label font-normal leading-relaxed text-gray-txt2-dark"
+              class="section-subtitle m-0 mb-1.5 text-body max-sm:text-label font-normal leading-relaxed text-theme-txt2"
             >
               {{
                 visualizacaoAtiva === 'correcao'
@@ -280,7 +280,7 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
           </div>
 
           <p
-            class="section-description m-0 text-body max-sm:text-label font-normal leading-relaxed text-gray-txt2-dark"
+            class="section-description m-0 text-body max-sm:text-label font-normal leading-relaxed text-theme-txt2"
           >
             Clique em uma solicitação para ver mais detalhes, aprovar ou reprovar.
           </p>
@@ -290,7 +290,7 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
         <CarrosselFila v-if="visualizacaoAtiva === 'correcao'" :total="filaCorrecao.length">
           <p
             v-if="filaCorrecao.length === 0"
-            class="estado-fila flex items-center gap-3 text-body text-gray-txt2-dark m-0 py-6"
+            class="estado-fila flex items-center gap-3 text-body text-theme-txt2 m-0 py-6"
           >
             Nenhuma solicitação de correção da base aguardando aprovação.
           </p>
@@ -307,7 +307,7 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
         <CarrosselFila v-else :total="filaIntercorrencia.length">
           <p
             v-if="filaIntercorrencia.length === 0"
-            class="estado-fila flex items-center gap-3 text-body text-gray-txt2-dark m-0 py-6"
+            class="estado-fila flex items-center gap-3 text-body text-theme-txt2 m-0 py-6"
           >
             Nenhuma solicitação de intercorrência aguardando aprovação.
           </p>
@@ -326,19 +326,19 @@ const itensTabelaAtual = computed<ItemTabelaHistorico[]>(() => {
         <header class="section-header">
           <div class="flex gap-3 items-center mb-5">
             <h2
-              class="m-0 mb-2 font-extrabold text-header-2 max-sm:text-header-3 leading-tight text-white-txt1"
+              class="m-0 mb-2 font-extrabold text-header-2 max-sm:text-header-3 leading-tight text-theme-txt1"
             >
               Meus pedidos
             </h2>
             <p
-              class="section-subtitle m-0 mb-1.5 text-body max-sm:text-label font-normal leading-relaxed text-gray-txt2-dark"
+              class="section-subtitle m-0 mb-1.5 text-body max-sm:text-label font-normal leading-relaxed text-theme-txt2"
             >
               Acompanhe as solicitações que você abriu e o status de aprovação.
             </p>
           </div>
 
           <p
-            class="section-description m-0 text-body max-sm:text-label font-normal leading-relaxed text-gray-txt2-dark"
+            class="section-description m-0 text-body max-sm:text-label font-normal leading-relaxed text-theme-txt2"
           >
             Clique em uma solicitação na tabela abaixo para ver informações mais detalhadas.
           </p>

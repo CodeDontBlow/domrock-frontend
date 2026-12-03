@@ -109,7 +109,7 @@ describe('lista de usuários', () => {
   it('o desativado fica em cinza e com o botão de reativar', async () => {
     const tela = await abrirTela()
 
-    expect(linhaDe(tela, 'Bruno').classes()).toContain('text-gray-txt3-dark')
+    expect(linhaDe(tela, 'Bruno').classes()).toContain('text-theme-txt3')
     expect(botao(linhaDe(tela, 'Bruno'), 'Reativar Bruno Teixeira').exists()).toBe(true)
   })
 

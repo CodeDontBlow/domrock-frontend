@@ -35,9 +35,9 @@ function chaveConflito(conflito: ConflitoCampanha): string {
 <style scoped>
 .avisos {
   padding: 12px;
-  border-left: 2px solid var(--color-yellow);
-  background: color-mix(in srgb, var(--color-yellow) 10%, transparent);
-  color: var(--color-yellow);
+  border-left: 2px solid var(--color-orange);
+  background: color-mix(in srgb, var(--color-orange) 10%, transparent);
+  color: var(--color-orange);
   font-size: 13px;
   line-height: 1.6;
 }

@@ -23,9 +23,9 @@ interface EstiloAlerta {
 
 const ESTILOS: Record<TipoAlerta, EstiloAlerta> = {
   sucesso: {
-    borda: 'border-green',
+    borda: 'border-highlight-color',
     icone: 'bi bi-check-circle-fill',
-    corIcone: 'text-green',
+    corIcone: 'text-highlight-color',
   },
   aviso: {
     borda: 'border-orange',
@@ -55,7 +55,7 @@ const visual = computed(() => ESTILOS[props.tipo] ?? ESTILOS.erro)
 <template>
   <div
     role="alert"
-    class="flex items-start gap-2.5 rounded-[3px] border bg-black-bg1 p-2.5"
+    class="flex items-start gap-2.5 rounded-[3px] border bg-theme-bg1 p-2.5"
     :class="visual.borda"
   >
     <i
@@ -63,7 +63,7 @@ const visual = computed(() => ESTILOS[props.tipo] ?? ESTILOS.erro)
       :class="[visual.icone, visual.corIcone]"
       aria-hidden="true"
     ></i>
-    <div class="flex-1 font-label text-[14px] text-gray-txt2-dark">
+    <div class="flex-1 font-label text-[14px] text-theme-txt2">
       <slot>{{ mensagem }}</slot>
     </div>
   </div>

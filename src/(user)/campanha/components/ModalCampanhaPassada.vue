@@ -86,9 +86,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   max-height: calc(100vh - 48px);
   overflow-y: auto;
   padding: 24px;
-  border: 1px solid var(--color-black-bg1);
+  border: 1px solid var(--color-theme-bg1);
   border-radius: 16px;
-  background-color: var(--color-black-bg2);
+  background-color: var(--color-theme-bg2);
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.3);
 }
 
@@ -115,10 +115,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   max-width: 100%;
   box-sizing: border-box;
   padding: 12px 16px;
-  border: 1px solid var(--color-blue);
+  border: 1px solid var(--color-highlight-color);
   border-radius: 999px;
-  background-color: var(--color-black-bg2);
-  color: var(--color-blue);
+  background-color: var(--color-theme-bg2);
+  color: var(--color-highlight-color);
   font-family: var(--font-raleway);
   font-size: var(--text-label);
   font-weight: 600;
@@ -128,7 +128,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
 
 .link-chat:hover,
 .link-chat:focus-visible {
-  background-color: var(--color-black-bg1);
+  background-color: var(--color-theme-bg1);
 }
 
 .modal-fechar {
@@ -145,14 +145,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', aoPressionarTecla))
   border: none;
   border-radius: 6px;
   background: none;
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-size: 16px;
   cursor: pointer;
 }
 
 .modal-fechar:hover,
 .modal-fechar:focus-visible {
-  background-color: var(--color-black-bg1);
+  background-color: var(--color-theme-bg1);
 }
 
 .modal :deep(.card-heading) {
