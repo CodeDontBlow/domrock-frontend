@@ -82,12 +82,7 @@ const tokensExibidos: Array<{
     class="min-h-screen w-full bg-theme-bg1 px-4 py-10 font-raleway text-theme-txt-1 transition-colors duration-200 lg:px-24 lg:py-16"
   >
     <div class="mx-auto flex max-w-5xl flex-col gap-10">
-      <header class="flex flex-col gap-2 border-b border-theme-txt3/25 pb-6">
-        <span
-          class="font-inconsolata text-label uppercase tracking-wider text-highligh-color"
-        >
-          Aparência &amp; Tema Global
-        </span>
+      <header class="flex flex-col gap-2 border-b border-theme-txt3/50 pb-6">
         <h1 class="font-forum text-[44px] leading-11 text-theme-txt-1">Configurações</h1>
         <p class="text-body text-theme-txt2">
           Escolha o tema de exibição e a cor de destaque utilizados globalmente via CSS puro,
@@ -151,7 +146,7 @@ const tokensExibidos: Array<{
           <div>
             <h2 class="text-header-3 font-semibold text-theme-txt-1">Cor de destaque</h2>
             <p class="mt-1 text-label text-theme-txt2">
-              Selecione entre purple, highlight-color, highlight-color e pink para o destaque principal.
+              Selecione entre Roxo, Azul, Verde e Rosa para o destaque principal.
             </p>
           </div>
 
@@ -199,7 +194,7 @@ const tokensExibidos: Array<{
       <div class="flex flex-col gap-6">
         <div>
           <h2 class="text-header-2 font-semibold text-theme-txt-1">
-            Demonstração das variáveis de tema
+            Demonstração da seleção de tema
           </h2>
           <p class="mt-1 text-body text-theme-txt2">
             Estado atual:
@@ -213,38 +208,37 @@ const tokensExibidos: Array<{
         </div>
 
         <div class="grid gap-6 md:grid-cols-2">
-          <!-- Demonstração Tailwind -->
           <article
             data-testid="demo-tailwind"
             class="flex flex-col justify-between gap-4 rounded-[10px] border border-highligh-color/40 bg-theme-bg2 p-6"
           >
             <div class="flex flex-col gap-2">
               <span
-                class="w-fit rounded-full bg-highligh-color/15 px-3 py-1 font-inconsolata text-metadata font-semibold text-highligh-color"
+                class="w-fit rounded-full bg-highligh-color/15 px-3 py-1 mb-1! text-metadata font-semibold text-highligh-color"
               >
-                Via Tailwind CSS
+                Menor Destaque
               </span>
               <h3 class="text-header-3 font-semibold text-theme-txt-1">
-                Texto primário (text-theme-txt-1)
+                Texto primário
               </h3>
               <p class="text-body text-theme-txt2">
-                Texto secundário (text-theme-txt2) sobre superfície secundária (bg-theme-bg2).
+                Texto secundário sobre fundo secundário.
               </p>
               <p class="font-inconsolata text-label text-theme-txt3">
-                Metadado terciário (text-theme-txt3)
+                Metadado terciário
               </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <span
-                class="rounded-[5px] bg-highligh-color px-4 py-2 text-label font-semibold text-theme-bg1"
+                class="rounded-[5px] bg-highligh-color px-4 py-2 text-label font-semibold text-theme-bg1 cursor-pointer transition-all hover:brightness-90 active:scale-95 active:brightness-80 select-none"
               >
-                bg-highligh-color
+                Botão primário
               </span>
               <span
-                class="rounded-[5px] border border-highligh-color px-4 py-2 text-label font-semibold text-highligh-color"
+                class="rounded-[5px] border border-highligh-color px-4 py-2 text-label font-semibold text-highligh-color cursor-pointer transition-all hover:brightness-90 active:scale-95 active:brightness-70 select-none"
               >
-                border-highligh-color
+                Botão secundário
               </span>
             </div>
           </article>
@@ -252,83 +246,21 @@ const tokensExibidos: Array<{
           <!-- Demonstração CSS Puro -->
           <article data-testid="demo-css-puro" class="demo-css-card">
             <div class="demo-css-card__conteudo">
-              <span class="demo-css-badge">Via CSS puro</span>
-              <h3 class="demo-css-titulo">Texto primário (--theme-txt-1)</h3>
+              <span class="demo-css-badge"> Maior destaque </span>
+              <h3 class="demo-css-titulo">Texto primário</h3>
               <p class="demo-css-subtitulo">
-                Texto secundário (--theme-txt2) sobre fundo (--theme-bg2).
+                Texto secundário sobre fundo secundário.
               </p>
-              <p class="demo-css-meta">Metadado terciário (--theme-txt3)</p>
+              <p class="demo-css-meta">Metadado terciário</p>
             </div>
 
             <div class="demo-css-acoes">
-              <span class="demo-css-btn-cheio">var(--highligh-color)</span>
-              <span class="demo-css-btn-contorno">Borda em destaque</span>
+              <span class="demo-css-btn-cheio cursor-pointer transition-all hover:brightness-90 active:scale-95 active:brightness-80 select-none">Botão Primário </span>
+              <span class="demo-css-btn-contorno cursor-pointer transition-all hover:brightness-90 active:scale-95 active:brightness-80 select-none">Botão Secundário</span>
             </div>
           </article>
         </div>
 
-        <!-- Tabela com códigos Hex retornados pelo estado global -->
-        <div
-          class="overflow-hidden rounded-[10px] border border-theme-txt3/25 bg-theme-bg2"
-          data-testid="demo-hex"
-        >
-          <div
-            class="flex flex-wrap items-center justify-between gap-2 border-b border-theme-txt3/25 px-6 py-4"
-          >
-            <div>
-              <h3 class="text-highlight-1 font-semibold text-theme-txt-1">
-                Códigos hex retornados pela store global
-              </h3>
-              <p class="mt-0.5 text-label text-theme-txt3">
-                Acessível via <code class="font-source-code-pro">useTemaStore().coresHex</code> e
-                <code class="font-source-code-pro">corDestaqueHex</code>
-              </p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span
-                class="inline-block h-4 w-4 rounded-full border border-theme-txt3/30"
-                :style="{ backgroundColor: corDestaqueHex }"
-                aria-hidden="true"
-              />
-              <code class="font-source-code-pro text-code font-semibold text-highligh-color">
-                {{ corDestaqueHex }}
-              </code>
-            </div>
-          </div>
-
-          <div class="divide-y divide-theme-txt3/15">
-            <div
-              v-for="item in tokensExibidos"
-              :key="item.variavel"
-              class="flex flex-wrap items-center justify-between gap-3 px-6 py-3"
-            >
-              <div class="flex items-center gap-3">
-                <span
-                  class="h-5 w-5 shrink-0 rounded border border-theme-txt3/30"
-                  :style="{ backgroundColor: coresHex[item.variavel] }"
-                  aria-hidden="true"
-                />
-                <div>
-                  <code class="font-source-code-pro text-code font-semibold text-theme-txt-1">
-                    --{{ item.variavel }}
-                  </code>
-                  <p class="text-metadata text-theme-txt3">{{ item.descricao }}</p>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-4">
-                <span class="hidden font-inconsolata text-metadata text-theme-txt2 sm:inline">
-                  {{ item.tailwindExemplo }}
-                </span>
-                <code
-                  class="rounded bg-theme-bg1 px-2.5 py-1 font-source-code-pro text-code text-theme-txt-1"
-                >
-                  {{ coresHex[item.variavel] }}
-                </code>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>

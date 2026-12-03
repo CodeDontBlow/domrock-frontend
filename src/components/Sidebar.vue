@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, computed, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import logo from '@/assets/logo.svg'
+import { storeToRefs } from 'pinia'
+import { useTemaStore } from '@/stores/tema'
+import { logosCompactos } from '@/assets/logos'
 import type { MenuItem, User } from '@/types/sidebar'
 
 import { encerrarSessao } from '@/services/auth'
@@ -11,6 +13,8 @@ import { useChatStore } from '@/(user)/chat/stores/chat'
 
 const router = useRouter()
 const route = useRoute()
+const { corDestaque } = storeToRefs(useTemaStore())
+const logo = computed(() => logosCompactos[corDestaque.value])
 
 // Abaixo desta largura a barra começa recolhida e, aberta, fica por cima do conteúdo.
 const CONSULTA_CELULAR = '(max-width: 900px)'
@@ -144,9 +148,18 @@ watch(
     <div class="sidebar-header">
       <span class="brand-name"> CAMP<strong class="brand-accent">LANA</strong> </span>
 
-      <img :src="logo" alt="Logo" class="logo" />
+      <button
+        v-if="isCollapsed"
+        class="logo-button"
+        type="button"
+        aria-label="Abrir barra lateral"
+        @click="toggleSidebar"
+      >
+        <img :src="logo" alt="" class="logo" />
+      </button>
 
       <button
+        v-else
         class="toggle-btn"
         type="button"
         aria-label="Alternar barra lateral"
@@ -243,21 +256,10 @@ watch(
 }
 
 .sidebar--collapsed .brand-name,
-.sidebar--collapsed .logo,
 .sidebar--collapsed .sidebar-menu,
 .sidebar--collapsed .sidebar-chats,
 .sidebar--collapsed .sidebar-footer {
   display: none;
-}
-
-.sidebar--collapsed .toggle-btn {
-  display: flex;
-  width: 40px;
-  height: 40px;
-  align-items: center;
-  justify-content: center;
-  margin-left: 0;
-  padding: 0;
 }
 
 .sidebar--sobreposta {
@@ -308,6 +310,23 @@ watch(
   border: none;
   color: var(--theme-txt-1);
   cursor: pointer;
+}
+
+.logo-button {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.logo-button:focus-visible {
+  outline: 2px solid var(--highligh-color);
+  outline-offset: 2px;
 }
 
 .sidebar-menu {
@@ -436,6 +455,7 @@ watch(
 
 .brand-accent {
   color: var(--highligh-color);
+  font-weight: 500;
 }
 
 .sidebar-icon {

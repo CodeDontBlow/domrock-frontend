@@ -16,9 +16,11 @@ import { montarConferencia } from './conferencia'
 import { useChatStore } from './stores/chat'
 import { useTemaStore } from '@/stores/tema'
 import Particles from '@/(auth)/login/components/Particles.vue'
+import { logosFull } from '@/assets/logos'
 
 const temaStore = useTemaStore()
-const { corDestaqueHex, coresHex } = storeToRefs(temaStore)
+const { corDestaque, corDestaqueHex, coresHex } = storeToRefs(temaStore)
+const logoFull = computed(() => logosFull[corDestaque.value])
 const chat = useChatStore()
 const {
   mensagens,
@@ -331,6 +333,7 @@ watch(
     <!-- Estado vazio (sem mensagens, boas-vindas): continua como está hoje, sem barra e sem painel (427:694) -->
       <div v-if="mensagens.length === 0" class="conversa-vazia">
         <div class="welcome">
+          <img :src="logoFull" alt="Logo" class="ratio-square w-[50px] mb-2!" />
           <h1 class="text-main-title! mb-3!">{{ boasVindas.saudacao }}</h1>
           <p class="text-header-2!">{{ boasVindas.fraseInicial }}</p>
         </div>
@@ -492,7 +495,10 @@ watch(
 
 .welcome {
   width: 100%;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   margin-bottom: 0;
 }
 
