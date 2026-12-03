@@ -21,6 +21,7 @@ import { logosFull } from '@/assets/logos'
 const temaStore = useTemaStore()
 const { corDestaque, corDestaqueHex, coresHex } = storeToRefs(temaStore)
 const logoFull = computed(() => logosFull[corDestaque.value])
+const corBrilho = computed(() => temaStore.obterHexCor(corDestaque.value, 'dark'))
 const chat = useChatStore()
 const {
   mensagens,
@@ -327,6 +328,7 @@ watch(
         v-if="mensagens.length === 0"
         aria-hidden="true"
         class="glow-backdrop pointer-events-none select-none"
+        :style="{ '--glow-color': corBrilho }"
       />
     </Transition>
 
@@ -694,10 +696,10 @@ watch(
   will-change: opacity, transform;
   background: radial-gradient(
     ellipse 48% 42% at 50% 56%,
-    color-mix(in srgb, var(--highligh-color) 28%, transparent) 0%,
-    color-mix(in srgb, var(--highligh-color) 16%, transparent) 26%,
-    color-mix(in srgb, var(--highligh-color) 7%, transparent) 52%,
-    color-mix(in srgb, var(--highligh-color) 2%, transparent) 74%,
+    color-mix(in srgb, var(--glow-color) 28%, transparent) 0%,
+    color-mix(in srgb, var(--glow-color) 16%, transparent) 26%,
+    color-mix(in srgb, var(--glow-color) 7%, transparent) 52%,
+    color-mix(in srgb, var(--glow-color) 2%, transparent) 74%,
     transparent 92%
   );  
 }
