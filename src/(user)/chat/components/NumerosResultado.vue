@@ -26,7 +26,7 @@ defineProps<{ itens: NumeroResultado[] }>()
 }
 
 .numero-rotulo {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 12px;
 }
 
@@ -37,11 +37,11 @@ defineProps<{ itens: NumeroResultado[] }>()
 
 .numero-apoio {
   margin-top: 2px;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-size: 12px;
 }
 
 .tom--destaque {
-  color: var(--color-blue);
+  color: var(--highligh-color);
 }
 </style>

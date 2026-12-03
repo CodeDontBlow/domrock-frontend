@@ -30,31 +30,31 @@ interface ConfiguracaoEstilo {
 
 const ESTILOS: Record<TipoMensagemRapida, ConfiguracaoEstilo> = {
   sucesso: {
-    container: 'border-green bg-black-bg2 text-white-txt1',
+    container: 'border-highlight-color bg-theme-bg2 text-theme-txt1',
     icone: 'bi bi-check-circle-fill',
-    corIcone: 'text-green',
+    corIcone: 'text-highlight-color',
     tituloPadrao: 'Sucesso',
   },
   sucesso_parcial: {
-    container: 'border-orange bg-black-bg2 text-white-txt1',
+    container: 'border-orange bg-theme-bg2 text-theme-txt1',
     icone: 'bi bi-exclamation-triangle-fill',
     corIcone: 'text-orange',
     tituloPadrao: 'Sucesso parcial',
   },
   aviso: {
-    container: 'border-orange bg-black-bg2 text-white-txt1',
+    container: 'border-orange bg-theme-bg2 text-theme-txt1',
     icone: 'bi bi-exclamation-triangle-fill',
     corIcone: 'text-orange',
     tituloPadrao: 'Atenção',
   },
   atencao: {
-    container: 'border-orange bg-black-bg2 text-white-txt1',
+    container: 'border-orange bg-theme-bg2 text-theme-txt1',
     icone: 'bi bi-exclamation-triangle-fill',
     corIcone: 'text-orange',
     tituloPadrao: 'Atenção',
   },
   erro: {
-    container: 'border-red bg-black-bg2 text-white-txt1',
+    container: 'border-red bg-theme-bg2 text-theme-txt1',
     icone: 'bi bi-x-circle-fill',
     corIcone: 'text-red',
     tituloPadrao: 'Erro',
@@ -80,7 +80,7 @@ const config = computed(() => ESTILOS[props.tipo] ?? ESTILOS.sucesso)
       <span v-if="titulo || config.tituloPadrao" class="font-semibold text-[14px] leading-tight">
         {{ titulo || config.tituloPadrao }}
       </span>
-      <p class="text-[13px] leading-snug text-gray-txt2-dark break-words">
+      <p class="text-[13px] leading-snug text-theme-txt2 break-words">
         {{ mensagem }}
       </p>
     </div>
@@ -88,7 +88,7 @@ const config = computed(() => ESTILOS[props.tipo] ?? ESTILOS.sucesso)
     <button
       v-if="fechavel"
       type="button"
-      class="text-gray-txt3-dark hover:text-white-txt1 shrink-0 cursor-pointer p-0.5 transition-colors"
+      class="text-theme-txt3 hover:text-theme-txt1 shrink-0 cursor-pointer p-0.5 transition-colors"
       aria-label="Fechar notificação"
       @click="emit('fechar')"
     >

@@ -10,8 +10,8 @@ describe('MensagemRapida.vue', () => {
     })
 
     const root = wrapper.find('[role="status"]')
-    expect(root.classes()).toContain('border-green')
-    expect(root.find('i.bi-check-circle-fill.text-green').exists()).toBe(true)
+    expect(root.classes()).toContain('border-highlight-color')
+    expect(root.find('i.bi-check-circle-fill.text-highlight-color').exists()).toBe(true)
     expect(wrapper.text()).toContain('Campanha aprovada com sucesso!')
     expect(wrapper.text()).toContain('Sucesso')
   })

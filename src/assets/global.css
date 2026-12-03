@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-@source inline("{text,bg,border,outline,ring,decoration,accent,caret,fill,stroke}-{red,orange,green,blue,purple,yellow}");
+@source inline("{text,bg,border,outline,ring,decoration,accent,caret,fill,stroke}-{red,orange,green,blue,purple,pink}");
 
 @theme {
   /* ========================================
@@ -106,10 +106,23 @@
   --color-red: var(--red);
 
   /* ========================================
-     YELLOW - aviso de conflito, A6-75; o protótipo não tem amarelo
+     PINK
      ======================================== */
 
-  --color-yellow: var(--yellow);
+  --color-pink: var(--pink);
+
+  /* ========================================
+     THEME SEMANTIC TOKENS
+     ======================================== */
+
+  --color-highligh-color: var(--highligh-color);
+  --color-highlight-color: var(--highlight-color);
+  --color-theme-txt-1: var(--theme-txt-1);
+  --color-theme-txt1: var(--theme-txt1);
+  --color-theme-txt2: var(--theme-txt2);
+  --color-theme-txt3: var(--theme-txt3);
+  --color-theme-bg1: var(--theme-bg1);
+  --color-theme-bg2: var(--theme-bg2);
 
   /* ========================================
      ANIMATIONS
@@ -157,9 +170,26 @@
 
   --red: #c83e3c;
 
-  /* Yellow - aviso de conflito, A6-75; o protótipo não tem amarelo */
+   /* Pink */
 
-  --yellow: #eab308;
+  --pink: #c04483;
+
+  /* Fallbacks para componentes legados quando o modo claro estiver ativo */
+  --white-txt1: #f1f3f5;
+  --gray-txt2-dark: #a9adb5;
+  --gray-txt3-dark: #747981;
+  --black-bg1: #141416;
+  --black-bg2: #1b1c1e;
+
+  /* Variáveis semânticas do tema (Light Theme padrão no :root) */
+  --theme-bg1: var(--white-bg1);
+  --theme-bg2: var(--white-bg2);
+  --theme-txt-1: var(--black-txt1);
+  --theme-txt1: var(--theme-txt-1);
+  --theme-txt2: var(--gray-txt2);
+  --theme-txt3: var(--gray-txt3);
+  --highligh-color: var(--blue);
+  --highlight-color: var(--highligh-color);
 }
 
 /* ==========================================
@@ -201,9 +231,41 @@
 
   --red: #f06260;
 
-  /* Yellow - aviso de conflito, A6-75; o protótipo não tem amarelo */
+  /* Pink */
 
-  --yellow: #facc15;
+  --pink: #f06eae;
+
+  /* Variáveis semânticas do tema (Dark Theme) */
+  --theme-bg1: var(--black-bg1);
+  --theme-bg2: var(--black-bg2);
+  --theme-txt-1: var(--white-txt1);
+  --theme-txt1: var(--theme-txt-1);
+  --theme-txt2: var(--gray-txt2-dark);
+  --theme-txt3: var(--gray-txt3-dark);
+}
+
+/* ==========================================
+   HIGHLIGHT COLOR
+   ========================================== */
+
+:root[data-highlight='purple'] {
+  --highligh-color: var(--purple);
+  --highlight-color: var(--highligh-color);
+}
+
+:root[data-highlight='blue'] {
+  --highligh-color: var(--blue);
+  --highlight-color: var(--highligh-color);
+}
+
+:root[data-highlight='green'] {
+  --highligh-color: var(--green);
+  --highlight-color: var(--highligh-color);
+}
+
+:root[data-highlight='pink'] {
+  --highligh-color: var(--pink);
+  --highlight-color: var(--highligh-color);
 }
 
 /* ==========================================
@@ -220,11 +282,10 @@ body,
   min-height: 100%;
 }
 
-/* O app é sempre escuro (main.ts adiciona .dark), mas base.css só escurece o body com
-   prefers-color-scheme: dark; num sistema em modo claro o texto branco sumia no fundo branco. */
-.dark body {
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+/* O fundo e a cor base do body acompanham as variáveis do tema selecionado (.dark ou :root). */
+body {
+  background-color: var(--theme-bg1);
+  color: var(--theme-txt-1);
 }
 
 /* A Raleway usa algarismos de estilo antigo por padrão: o 4, o 6 e o 9 descem da linha de base

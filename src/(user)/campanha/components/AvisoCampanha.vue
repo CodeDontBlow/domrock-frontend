@@ -28,17 +28,17 @@ defineProps<{
   width: 100%;
   min-width: 0;
   padding: 10px 14px;
-  border-left: 3px solid var(--color-blue);
+  border-left: 3px solid var(--color-highlight-color);
   border-radius: 5px;
-  background-color: var(--color-black-bg2);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg2);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
   box-sizing: border-box;
 }
 
 .aviso-icone {
   flex-shrink: 0;
-  color: var(--color-blue);
+  color: var(--color-highlight-color);
   font-size: 18px;
   line-height: 1;
 }
@@ -55,7 +55,7 @@ defineProps<{
 }
 
 .aviso-link {
-  color: var(--color-blue);
+  color: var(--color-highlight-color);
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;

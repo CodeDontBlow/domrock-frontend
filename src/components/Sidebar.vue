@@ -211,7 +211,7 @@ watch(
 }
 
 .sidebar {
-  border-right: 2px solid var(--color-black-bg2);
+  border-right: 2px solid var(--theme-bg2);
   transition:
     width 0.25s ease,
     flex-basis 0.25s ease,
@@ -225,8 +225,8 @@ watch(
   top: 0;
   align-self: flex-start;
   height: 100dvh;
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+  background-color: var(--theme-bg1);
+  color: var(--theme-txt-1);
   padding: 16px;
   box-sizing: border-box;
 }
@@ -291,7 +291,7 @@ watch(
 .toggle-btn:focus-visible,
 .menu-item:focus-visible,
 .logout-btn:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 
@@ -306,7 +306,7 @@ watch(
   margin-left: auto;
   background: none;
   border: none;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   cursor: pointer;
 }
 
@@ -323,7 +323,7 @@ watch(
   gap: 10px;
   background: none;
   border: none;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   padding: 5px 8px;
   border-radius: 6px;
   cursor: pointer;
@@ -332,12 +332,16 @@ watch(
 }
 
 .menu-item:hover {
-  background-color: #2a2a2a;
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .menu-item.active {
-  background-color: #2f2f2f;
-  color: var(--color-white-txt1);
+  background-color: color-mix(in srgb, var(--highligh-color) 16%, transparent);
+  color: var(--highligh-color);
+}
+
+.menu-item.active .menu-icon {
+  color: var(--highligh-color);
 }
 
 .sidebar-chats {
@@ -347,7 +351,7 @@ watch(
 .chats-header {
   display: flex;
   justify-content: space-between;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-size: 12px;
   margin-bottom: 8px;
   padding: 0 8px;
@@ -364,17 +368,17 @@ watch(
   justify-content: space-between;
   padding: 8px 8px;
   font-size: 13px;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   border-radius: 6px;
   cursor: pointer;
 }
 
 .chat-item:hover {
-  background-color: #2a2a2a;
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .chat-date {
-  color: var(--color-gray-txt2);
+  color: var(--theme-txt2);
   font-size: 11px;
 }
 
@@ -384,7 +388,7 @@ watch(
   align-items: center;
   padding-top: 12px;
   padding-inline: 16px;
-  border-top: 2px solid var(--color-black-bg2);
+  border-top: 2px solid var(--theme-bg2);
   margin-top: auto;
 
   margin-inline: -16px;
@@ -401,7 +405,7 @@ watch(
 .user-role {
   display: block;
   font-size: 11px;
-  color: var(--color-gray-txt2);
+  color: var(--theme-txt2);
 
   text-transform: lowercase;
 
@@ -414,7 +418,7 @@ watch(
   padding-inline: 10px;
   background: none;
   border: none;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   cursor: pointer;
   transition: color ease-out 150ms;
 
@@ -424,14 +428,14 @@ watch(
 }
 
 .brand-name {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-inconsolata);
   font-size: 24px;
   line-height: 28px;
 }
 
 .brand-accent {
-  color: var(--color-blue);
+  color: var(--highligh-color);
 }
 
 .sidebar-icon {
@@ -440,37 +444,36 @@ watch(
 
 .menu-icon {
   width: 18px;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-size: 16px;
 }
 
 .menu-label {
-  color: var(--color-white-txt1);
   font-family: var(--font-raleway);
   font-size: 16px;
   line-height: 18px;
 }
 
 .chats-title {
-  color: var(--color-gray-txt2);
+  color: var(--theme-txt2);
   font-size: 16px;
   line-height: 16px;
 }
 
 .chats-sort-icon {
-  color: var(--color-gray-txt2);
+  color: var(--theme-txt2);
   font-size: 14px;
 }
 
 .chat-title {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-inconsolata);
   font-size: 14px;
   line-height: 15px;
 }
 
 .chat-date {
-  color: var(--color-gray-txt2);
+  color: var(--theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: 12px;
   line-height: 12px;
@@ -478,7 +481,7 @@ watch(
 
 .user-name {
   display: block;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-size: 16px;
   line-height: 16px;
   font-weight: 600;
@@ -487,7 +490,7 @@ watch(
 .user-role {
   display: block;
   margin-top: 4px;
-  color: var(--color-gray-txt2);
+  color: var(--theme-txt2);
   font-size: 12px;
   line-height: 12px;
 }

@@ -26,7 +26,7 @@ const idTitulo = useId()
   flex-direction: column;
   gap: 14px;
   padding: 20px 0;
-  border-top: 1px solid rgb(255 255 255 / 7%);
+  border-top: 1px solid color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .bloco-topo {
@@ -50,8 +50,8 @@ const idTitulo = useId()
 }
 
 .selo--positivo {
-  background-color: color-mix(in srgb, var(--color-green) 14%, transparent);
-  color: var(--color-green);
+  background-color: color-mix(in srgb, var(--highligh-color) 14%, transparent);
+  color: var(--highligh-color);
 }
 
 .selo--aviso {
@@ -72,7 +72,7 @@ const idTitulo = useId()
 
 .bloco-legenda {
   margin-left: 10px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 16px;
 }

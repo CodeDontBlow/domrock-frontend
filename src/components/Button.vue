@@ -69,28 +69,28 @@ const emit = defineEmits<{
 }
 
 .chat-button--send {
-  background-color: var(--color-blue);
-  color: var(--color-black-bg1);
+  background-color: var(--highligh-color);
+  color: var(--theme-bg1);
 }
 
 .chat-button--record {
-  background-color: var(--blue);
-  color: var(--black-bg1);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+  background-color: var(--highligh-color);
+  color: var(--theme-bg1);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--theme-txt-1) 10%, transparent);
 }
 
 .chat-button--record:hover {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
 }
 
 .chat-button--active {
   background-color: var(--color-red);
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
 }
 
 .button-icon {
   font-size: 14px;
-  color: var(--black-bg1)
+  color: var(--theme-bg1);
 }
 
 .button-icon--record {
@@ -98,6 +98,6 @@ const emit = defineEmits<{
 }
 
 .chat-button--active .button-icon--record {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
 }
 </style>

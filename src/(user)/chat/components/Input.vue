@@ -59,8 +59,8 @@ function toggleRecording(): void {
 
 <template>
     <div
-      class="relative z-10 flex items-end gap-3 py-2 pl-5 pr-3 bg-black-bg2 border border-black-bg2 rounded-lg transition-all"
-      :class="[compacto ? 'w-2xl' : 'w-full', realceEspecial && 'bg-black-bg1! shadow-[0_0_var(--blue)] hover:shadow-[0_0_3px_var(--blue)] focus-within:border-blue focus-within:shadow-[0_0_20px_-5px_var(--blue)]!']"
+      class="relative z-10 flex items-end gap-3 py-2 pl-5 pr-3 bg-theme-bg2 border border-theme-bg2 rounded-lg transition-all"
+      :class="[compacto ? 'w-2xl' : 'w-full', realceEspecial && 'bg-theme-bg1! shadow-[0_0_var(--highligh-color)] hover:shadow-[0_0_3px_var(--highligh-color)] focus-within:border-highligh-color focus-within:shadow-[0_0_20px_-5px_var(--highligh-color)]!']"
     >
     <textarea
       ref="campo"
@@ -95,14 +95,14 @@ function toggleRecording(): void {
   resize: none;
   overflow-y: auto;
   background-color: transparent;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
   font-size: 15px;
   line-height: 1.45;
 }
 
 .chat-textarea::placeholder {
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
 }
 
 .chat-actions {

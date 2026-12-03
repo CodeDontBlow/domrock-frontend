@@ -14,8 +14,11 @@ import CompartilharCampanhaModal from './components/CompartilharCampanhaModal.vu
 import CartaoPedido from './components/CartaoPedido.vue'
 import { montarConferencia } from './conferencia'
 import { useChatStore } from './stores/chat'
+import { useTemaStore } from '@/stores/tema'
 import Particles from '@/(auth)/login/components/Particles.vue'
 
+const temaStore = useTemaStore()
+const { corDestaqueHex, coresHex } = storeToRefs(temaStore)
 const chat = useChatStore()
 const {
   mensagens,
@@ -308,22 +311,23 @@ watch(
 </script>
 
 <template>
+  <div class="chat-page relative z-10" :class="{ 'empty-state': mensagens.length === 0 }">
     <Transition name="fade-out" appear>
       <Particles
-        v-if="!Boolean(mensagens.length)"
+        v-if="mensagens.length === 0"
         profile="perfectly-clear-for-the-background"
-        :config="{ colorA: 'blue', colorB: 'blue'}"
+        :config="{ colorA: corDestaqueHex, colorB: corDestaqueHex, bg: coresHex['theme-bg1'] }"
       />
     </Transition>
+
     <Transition name="fade-out" appear>
       <div
-        v-if="!Boolean(mensagens.length)"
+        v-if="mensagens.length === 0"
         aria-hidden="true"
         class="glow-backdrop pointer-events-none select-none"
       />
     </Transition>
 
-  <div class="chat-page relative z-10" :class="{ 'empty-state': mensagens.length === 0 }">
     <!-- Estado vazio (sem mensagens, boas-vindas): continua como está hoje, sem barra e sem painel (427:694) -->
       <div v-if="mensagens.length === 0" class="conversa-vazia">
         <div class="welcome">
@@ -407,8 +411,8 @@ watch(
               código da regra e simulando sobre os dados reais…
             </p>
             <div class="flex items-center gap-3 self-start">
-              <i class="bi bi-info-circle text-label text-gray-txt2-dark"></i>
-              <p class="text-label text-gray-txt2-dark">
+              <i class="bi bi-info-circle text-label text-theme-txt2"></i>
+              <p class="text-label text-theme-txt2">
                 Até a Lana pode cometer erros! Valide todas as informações antes de compartilhar uma
                 campanha.
               </p>
@@ -459,6 +463,8 @@ watch(
   display: flex;
   flex-direction: row;
   align-items: stretch;
+  background-color: var(--theme-bg1);
+  color: var(--theme-txt-1);
 }
 
 /* Estado vazio (sem mensagens): centralizado na página, sem barra nem painel */
@@ -470,9 +476,13 @@ watch(
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-color: transparent;
+  isolation: isolate;
 }
 
 .conversa-vazia {
+  position: relative;
+  z-index: 1;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -487,7 +497,7 @@ watch(
 }
 
 .welcome h1 {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-forum);
   font-size: clamp(48px, 9vw, 96px);
   font-weight: 400;
@@ -497,7 +507,7 @@ watch(
 
 .welcome p {
   font-family: var(--font-forum);
-  color: var(--color-white-txt2);
+  color: var(--theme-txt2);
   font-size: clamp(24px, 4vw, 44px);
   line-height: 1.1;
   margin: -4px 0 0;
@@ -553,7 +563,7 @@ watch(
   bottom: 0;
   width: 100%;
   padding-bottom: 16px;
-  background-color: var(--color-black-bg1);
+  background-color: var(--theme-bg1);
   z-index: 20;
 }
 
@@ -569,7 +579,7 @@ watch(
   bottom: 0;
   width: 100%;
   padding: 16px 0;
-  background-color: var(--color-black-bg1);
+  background-color: var(--theme-bg1);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -577,7 +587,7 @@ watch(
 }
 
 .voltar-rascunho-texto {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
   text-align: center;
@@ -590,8 +600,8 @@ watch(
   justify-content: center;
   padding: 8px 20px;
   border-radius: 8px;
-  background-color: var(--color-blue);
-  color: var(--color-black-bg1);
+  background-color: var(--highligh-color);
+  color: var(--theme-bg1);
   font-family: var(--font-raleway);
   font-size: 14px;
   font-weight: 600;
@@ -616,8 +626,8 @@ watch(
   width: 350px;
   height: 100vh;
   flex-shrink: 0;
-  background-color: var(--color-black-bg1);
-  border-left: 2px solid var(--color-black-bg2);
+  background-color: var(--theme-bg1);
+  border-left: 2px solid var(--theme-bg2);
   display: flex;
   flex-direction: column;
   padding: 25px;
@@ -650,7 +660,7 @@ watch(
 
 .pensando {
   align-self: flex-start;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 14px;
   font-style: italic;
@@ -678,10 +688,10 @@ watch(
   will-change: opacity, transform;
   background: radial-gradient(
     ellipse 48% 42% at 50% 56%,
-    color-mix(in srgb, var(--blue) 28%, transparent) 0%,
-    color-mix(in srgb, var(--blue) 16%, transparent) 26%,
-    color-mix(in srgb, var(--blue) 7%, transparent) 52%,
-    color-mix(in srgb, var(--blue) 2%, transparent) 74%,
+    color-mix(in srgb, var(--highligh-color) 28%, transparent) 0%,
+    color-mix(in srgb, var(--highligh-color) 16%, transparent) 26%,
+    color-mix(in srgb, var(--highligh-color) 7%, transparent) 52%,
+    color-mix(in srgb, var(--highligh-color) 2%, transparent) 74%,
     transparent 92%
   );  
 }

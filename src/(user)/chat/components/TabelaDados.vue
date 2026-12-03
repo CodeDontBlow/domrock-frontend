@@ -11,9 +11,9 @@ const colunas = computed(() => Object.keys(props.linhas[0] ?? {}))
 </script>
 
 <template>
-  <div class="max-h-48 overflow-auto rounded bg-black-bg2">
-    <table class="w-full text-left font-source-code-pro text-label text-white-txt1">
-      <thead class="sticky top-0 bg-black-bg2 text-gray-txt3-dark">
+  <div class="max-h-48 overflow-auto rounded bg-theme-bg2">
+    <table class="w-full text-left font-source-code-pro text-label text-theme-txt-1">
+      <thead class="sticky top-0 bg-theme-bg2 text-theme-txt3">
         <tr>
           <th
             v-for="coluna in colunas"
@@ -26,7 +26,7 @@ const colunas = computed(() => Object.keys(props.linhas[0] ?? {}))
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(linha, indice) in linhas" :key="indice" class="border-t border-black-bg1">
+        <tr v-for="(linha, indice) in linhas" :key="indice" class="border-t border-theme-bg1">
           <td v-for="coluna in colunas" :key="coluna" class="px-2.5 py-1 whitespace-nowrap">
             {{ formatarCelula(linha[coluna]) }}
           </td>

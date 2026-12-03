@@ -42,14 +42,14 @@ function aoAlterarSituacao() {
 
 <template>
   <div
-    class="mx-auto flex w-full flex-col px-4 py-10 font-raleway text-white-txt1 lg:px-32 lg:py-20"
+    class="mx-auto flex w-full flex-col px-4 py-10 font-raleway text-theme-txt1 lg:px-32 lg:py-20"
   >
     <h1 class="pb-7.5 font-forum text-[44px] leading-11">Usuários</h1>
 
     <div
-      class="flex w-fit items-center gap-2.5 rounded-[5px] border-l-3 border-blue bg-black-bg2 px-[15px] py-2.5"
+      class="flex w-fit items-center gap-2.5 rounded-[5px] border-l-3 border-highlight-color bg-theme-bg2 px-[15px] py-2.5"
     >
-      <i class="bi bi-exclamation-triangle text-blue" aria-hidden="true"></i>
+      <i class="bi bi-exclamation-triangle text-highlight-color" aria-hidden="true"></i>
       <p class="text-[16px] leading-[18px]">
         Usuários <strong class="font-bold!">nunca são excluídos</strong>: quem é desativado não
         consegue mais entrar, mas as campanhas e aprovações dele continuam no histórico.
@@ -61,14 +61,14 @@ function aoAlterarSituacao() {
     >
       <div class="flex flex-col gap-1 md:flex-row md:items-center md:gap-[15px]">
         <h2 class="text-[24px] leading-7 font-medium whitespace-nowrap">Pessoas com acesso</h2>
-        <span class="text-[16px] leading-5 text-gray-txt2-dark"
+        <span class="text-[16px] leading-5 text-theme-txt2"
           >Quem pode entrar no Camplana e com qual perfil</span
         >
       </div>
       <BotaoTexto class="w-full md:w-auto" @click="abrirFormulario(null)">
         Adicionar usuário
         <i
-          class="bi bi-plus-square-fill text-[20px] leading-5 text-white-txt1"
+          class="bi bi-plus-square-fill text-[20px] text-theme-bg1! leading-5"
           aria-hidden="true"
         ></i>
       </BotaoTexto>

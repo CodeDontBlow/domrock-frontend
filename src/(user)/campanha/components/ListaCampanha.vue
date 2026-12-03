@@ -67,10 +67,10 @@ defineProps<ListaCampanha>()
   max-width: 500px;
   min-width: 0;
   overflow: hidden;
-  background-color: var(--color-black-bg2);
-  border: 1px solid var(--color-gray-txt3-dark);
+  background-color: var(--color-theme-bg2);
+  border: 1px solid var(--color-theme-txt3);
   border-radius: 5px;
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
 }
 
@@ -95,7 +95,7 @@ defineProps<ListaCampanha>()
   align-items: center;
   gap: 12px;
   margin-top: 8px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-metadata);
   line-height: var(--text-metadata--line-height);
@@ -121,7 +121,7 @@ defineProps<ListaCampanha>()
 
 .metric-icon {
   flex-shrink: 0;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-size: 36px;
   line-height: 1;
 }
@@ -138,7 +138,7 @@ defineProps<ListaCampanha>()
 }
 
 .metric-content strong {
-  color: var(--color-blue);
+  color: var(--color-highlight-color);
   font-weight: 700;
 }
 
@@ -146,7 +146,7 @@ defineProps<ListaCampanha>()
   display: block;
   overflow: hidden;
   margin-top: 5px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-metadata);
   line-height: var(--text-metadata--line-height);
@@ -160,8 +160,8 @@ defineProps<ListaCampanha>()
   align-items: center;
   gap: 12px;
   padding: 12px 23px;
-  border-top: 1px solid var(--color-gray-txt3-dark);
-  color: var(--color-gray-txt2-dark);
+  border-top: 1px solid var(--color-theme-txt3);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-metadata);
   line-height: var(--text-metadata--line-height);

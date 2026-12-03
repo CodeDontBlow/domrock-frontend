@@ -297,8 +297,8 @@ describe('SpeechBubble', () => {
     expect(wrapper.html()).not.toContain('onerror')
   })
 
-  it('erro usa o texto claro do balão, e só o balão azul do usuário usa texto escuro', () => {
-    // Regressão do #8: o erro saía com text-black-bg1, a mesma cor do fundo da página.
+  it('erro usa o texto do tema, e só o balão destacado do usuário usa texto contrastante', () => {
+    // Regressão do #8: o erro saía com text-theme-bg1, a mesma cor do fundo da página.
     const erro = mount(SpeechBubble, {
       props: { papel: 'erro', message: 'A Lana está indisponível' },
     })
@@ -306,8 +306,8 @@ describe('SpeechBubble', () => {
       props: { papel: 'usuario', message: 'Black Friday +1%' },
     })
 
-    expect(erro.find('p').classes()).not.toContain('text-black-bg1')
-    expect(usuario.find('p').classes()).toContain('text-black-bg1')
+    expect(erro.find('p').classes()).not.toContain('text-theme-bg1')
+    expect(usuario.find('p').classes()).toContain('text-theme-bg1')
   })
 })
 

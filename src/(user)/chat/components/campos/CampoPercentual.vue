@@ -85,12 +85,12 @@ function confirmar(evento: Event): void {
   align-self: flex-start;
   align-items: stretch;
   border-radius: 8px;
-  background-color: var(--color-black-bg1);
-  box-shadow: inset 0 0 0 1px transparent;
+  background-color: var(--theme-bg1);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-txt-1) 12%, transparent);
 }
 
 .percentual:focus-within {
-  box-shadow: inset 0 0 0 1px var(--color-blue);
+  box-shadow: inset 0 0 0 1px var(--highligh-color);
 }
 
 .percentual--faltando {
@@ -101,7 +101,7 @@ function confirmar(evento: Event): void {
   width: 30px;
   border: none;
   background: none;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 16px;
   cursor: pointer;
   transition:
@@ -118,8 +118,8 @@ function confirmar(evento: Event): void {
 }
 
 .percentual-passo:hover:not(:disabled) {
-  background-color: rgb(255 255 255 / 6%);
-  color: var(--color-white-txt1);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 6%, transparent);
+  color: var(--theme-txt-1);
 }
 
 .percentual-passo:disabled {
@@ -128,7 +128,7 @@ function confirmar(evento: Event): void {
 }
 
 .percentual-passo:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: -2px;
 }
 
@@ -136,7 +136,7 @@ function confirmar(evento: Event): void {
   display: flex;
   align-items: center;
   gap: 2px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 14px;
   cursor: text;
 }
@@ -147,7 +147,7 @@ input {
   border: none;
   outline: none;
   background: none;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
   font-size: 15px;
   font-weight: 500;
@@ -155,7 +155,7 @@ input {
 }
 
 input::placeholder {
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-weight: 400;
 }
 

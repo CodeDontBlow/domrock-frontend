@@ -46,18 +46,18 @@ function digitar(evento: Event): void {
   gap: 8px;
   padding: 0 10px;
   border-radius: 8px;
-  background-color: var(--color-black-bg1);
-  box-shadow: inset 0 0 0 1px transparent;
+  background-color: var(--theme-bg1);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-txt-1) 12%, transparent);
   transition: box-shadow 0.15s;
   cursor: text;
 }
 
 .moeda:hover {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 20%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-txt-1) 24%, transparent);
 }
 
 .moeda:focus-within {
-  box-shadow: inset 0 0 0 1px var(--color-blue);
+  box-shadow: inset 0 0 0 1px var(--highligh-color);
 }
 
 .moeda--faltando {
@@ -65,7 +65,7 @@ function digitar(evento: Event): void {
 }
 
 .moeda-prefixo {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 14px;
 }
 
@@ -76,14 +76,14 @@ input {
   border: none;
   outline: none;
   background: none;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
   font-size: 15px;
   font-weight: 500;
 }
 
 input::placeholder {
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-weight: 400;
 }
 

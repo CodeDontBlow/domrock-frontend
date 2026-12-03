@@ -90,7 +90,7 @@ describe('CardSolicitacaoCorrecaoBase (Figma 968:3323)', () => {
 
     const statusBox = wrapper.find('.status-aprovada')
     expect(statusBox.exists()).toBe(true)
-    expect(statusBox.classes()).toContain('border-blue')
+    expect(statusBox.classes()).toContain('border-highligh-color')
     expect(statusBox.find('.bi-check-circle-fill').exists()).toBe(true)
     expect(statusBox.text()).toContain('Solicitação aprovada e aplicada!')
     // Depois de enviado/aprovado o rodapé some: não há mais o que confirmar.
@@ -229,7 +229,7 @@ describe('CardSolicitacaoIntercorrencia (Figma 964:3251)', () => {
 
     const statusBox = wrapper.find('.status-aprovada')
     expect(statusBox.exists()).toBe(true)
-    expect(statusBox.classes()).toContain('border-blue')
+    expect(statusBox.classes()).toContain('border-highligh-color')
     expect(statusBox.find('.bi-check-circle-fill').exists()).toBe(true)
     expect(statusBox.text()).toContain('Solicitação aprovada e aplicada!')
     // Depois de enviado/aprovado o rodapé some: não há mais o que confirmar.

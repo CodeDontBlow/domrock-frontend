@@ -358,7 +358,7 @@ function proximaPagina() {
 .campaign-section {
   width: 100%;
   min-width: 0;
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
 }
 
@@ -374,7 +374,7 @@ function proximaPagina() {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-label);
 }
@@ -384,28 +384,28 @@ function proximaPagina() {
   padding: 8px 12px 8px 10px;
   border-radius: 5px;
   outline: none;
-  background-color: var(--color-black-bg2);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg2);
+  color: var(--color-theme-txt1);
   font-family: var(--font-inconsolata);
   font-size: var(--text-label);
   cursor: pointer;
 }
 
 .filter-select:focus {
-  border-color: var(--color-blue);
+  border-color: var(--color-highlight-color);
 }
 
 .filter-select option {
-  background-color: var(--color-black-bg2);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg2);
+  color: var(--color-theme-txt1);
 }
 
 .table-container {
   width: 100%;
   min-width: 0;
   overflow-x: auto;
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg1);
+  color: var(--color-theme-txt1);
 }
 
 .campaign-table {
@@ -418,8 +418,8 @@ function proximaPagina() {
 
 .campaign-table thead th {
   padding: 14px 12px;
-  border-bottom: 1px solid var(--color-gray-txt3-dark);
-  color: var(--color-white-txt1);
+  border-bottom: 1px solid var(--color-theme-txt3);
+  color: var(--color-theme-txt1);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -441,13 +441,13 @@ function proximaPagina() {
 
 .header-icon {
   flex-shrink: 0;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-size: 16px;
   line-height: 1;
 }
 
 .campaign-table tbody tr {
-  border-bottom: 1px solid var(--color-gray-txt3-dark);
+  border-bottom: 1px solid var(--color-theme-txt3);
   transition: background-color 0.2s ease;
 }
 
@@ -460,7 +460,7 @@ function proximaPagina() {
 }
 
 .linha-clicavel:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-highlight-color);
   outline-offset: -2px;
 }
 
@@ -476,7 +476,7 @@ function proximaPagina() {
 .col-data,
 .col-pessoa,
 .col-percentual {
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
@@ -509,8 +509,8 @@ function proximaPagina() {
   gap: 4px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--color-yellow) 14%, transparent);
-  color: var(--color-yellow);
+  background: color-mix(in srgb, var(--color-orange) 14%, transparent);
+  color: var(--color-orange);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -520,7 +520,7 @@ function proximaPagina() {
   flex-wrap: wrap;
   gap: 4px;
   margin-bottom: 12px;
-  border-bottom: 1px solid var(--color-gray-txt3-dark);
+  border-bottom: 1px solid var(--color-theme-txt3);
 }
 
 .aba {
@@ -529,7 +529,7 @@ function proximaPagina() {
   border: none;
   border-bottom: 2px solid transparent;
   background: none;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-raleway);
   font-size: var(--text-body);
   cursor: pointer;
@@ -537,12 +537,12 @@ function proximaPagina() {
 
 .aba:hover,
 .aba:focus-visible {
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
 }
 
 .aba--ativa {
-  border-bottom-color: var(--color-blue);
-  color: var(--color-white-txt1);
+  border-bottom-color: var(--color-highlight-color);
+  color: var(--color-theme-txt1);
   font-weight: 700;
 }
 
@@ -554,7 +554,7 @@ function proximaPagina() {
 .legenda-aba,
 .rodape-tabela {
   margin: 0 0 12px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: var(--text-label);
 }
@@ -569,7 +569,7 @@ function proximaPagina() {
 
 .empty-state {
   padding: 24px 16px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   text-align: center;
   white-space: normal;
 }
@@ -601,8 +601,8 @@ function proximaPagina() {
   padding: 0 9px;
   border: none;
   border-radius: 4px;
-  background-color: var(--color-black-bg2);
-  color: var(--color-white-txt1);
+  background-color: var(--color-theme-bg2);
+  color: var(--color-theme-txt1);
   font-family: var(--font-inconsolata);
   font-size: var(--text-label);
   cursor: pointer;
@@ -612,12 +612,12 @@ function proximaPagina() {
 }
 
 .pagination-button:hover:not(:disabled):not(.active) {
-  background-color: var(--color-gray-txt3-dark);
+  background-color: var(--color-theme-txt3);
 }
 
 .pagination-button.active {
-  background-color: var(--blue);
-  color: var(--color-black-bg2);
+  background-color: var(--highlight-color);
+  color: var(--color-theme-bg2);
 }
 
 .pagination-button:disabled {
@@ -634,7 +634,7 @@ function proximaPagina() {
   align-items: center;
   justify-content: center;
   min-width: 14px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-size: var(--text-label);
 }
 

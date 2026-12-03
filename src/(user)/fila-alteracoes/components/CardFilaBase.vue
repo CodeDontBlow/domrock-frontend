@@ -54,10 +54,10 @@ const dataTexto = computed(() => {
 
 <template>
   <article
-    class="w-[450px] min-w-[380px] max-sm:w-full max-sm:min-w-0 shrink-0 flex flex-col justify-between bg-black-bg2 border border-gray-txt3-dark rounded-[10px] font-raleway text-white-txt1 box-border transition-all duration-150 outline-none"
+    class="w-[450px] min-w-[380px] max-sm:w-full max-sm:min-w-0 shrink-0 flex flex-col justify-between bg-theme-bg2 border border-theme-txt3 rounded-[10px] font-raleway text-theme-txt1 box-border transition-all duration-150 outline-none"
     :class="
       selecionavel
-        ? 'cursor-pointer hover:border-blue focus-visible:border-blue focus-visible:-translate-y-0.5'
+        ? 'cursor-pointer hover:border-highligh-color focus-visible:border-highligh-color focus-visible:-translate-y-0.5'
         : ''
     "
     tabindex="0"
@@ -70,31 +70,31 @@ const dataTexto = computed(() => {
       <!-- Tags superiores: TIPO, COMPETÊNCIA, MATRÍCULAS -->
       <div class="flex items-center gap-3 flex-wrap">
         <div class="flex flex-col gap-1">
-          <span class="font-inconsolata text-metadata text-gray-txt2-dark uppercase">TIPO</span>
+          <span class="font-inconsolata text-metadata text-theme-txt2 uppercase">TIPO</span>
           <span
-            class="inline-flex items-center px-2.5 py-0.5 rounded-full font-inconsolata text-label leading-[18px] whitespace-nowrap bg-blue/15 text-blue"
+            class="inline-flex items-center px-2.5 py-0.5 rounded-full font-inconsolata text-label leading-[18px] whitespace-nowrap bg-highligh-color/15 text-highligh-color"
           >
             {{ tipoRotulo }}
           </span>
         </div>
 
         <div class="flex flex-col gap-1">
-          <span class="font-inconsolata text-metadata text-gray-txt2-dark uppercase"
+          <span class="font-inconsolata text-metadata text-theme-txt2 uppercase"
             >COMPETÊNCIA</span
           >
           <span
-            class="inline-flex items-center px-2.5 py-0.5 rounded-full font-inconsolata text-label leading-[18px] whitespace-nowrap bg-blue/15 text-blue"
+            class="inline-flex items-center px-2.5 py-0.5 rounded-full font-inconsolata text-label leading-[18px] whitespace-nowrap bg-highligh-color/15 text-highligh-color"
           >
             {{ solicitacao.competencia }}
           </span>
         </div>
 
         <div class="flex flex-col gap-1">
-          <span class="font-inconsolata text-metadata text-gray-txt2-dark uppercase"
+          <span class="font-inconsolata text-metadata text-theme-txt2 uppercase"
             >MATRÍCULAS</span
           >
           <span
-            class="inline-flex items-center px-2.5 py-0.5 rounded-full font-inconsolata text-label leading-[18px] whitespace-nowrap bg-gray-txt2-dark/15 text-gray-txt2-dark"
+            class="inline-flex items-center px-2.5 py-0.5 rounded-full font-inconsolata text-label leading-[18px] whitespace-nowrap bg-theme-txt2/15 text-theme-txt2"
           >
             {{ matriculaTexto }}
           </span>
@@ -102,30 +102,30 @@ const dataTexto = computed(() => {
       </div>
 
       <!-- Motivo em itálico -->
-      <p class="m-0 text-body leading-snug text-white-txt1">
+      <p class="m-0 text-body leading-snug text-theme-txt1">
         <em>{{ solicitacao.motivo }}</em>
       </p>
 
       <!-- Comparativo: Anterior -> Após Mudança -->
       <div
-        class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 bg-black-bg1/60 rounded-lg p-3"
+        class="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 bg-theme-bg1/60 rounded-lg p-3"
       >
         <div class="flex flex-col gap-0.5">
-          <span class="font-inconsolata text-[11px] text-gray-txt2-dark uppercase"
+          <span class="font-inconsolata text-[11px] text-theme-txt2 uppercase"
             >VALOR ANTERIOR</span
           >
-          <p class="m-0 font-inconsolata text-[13px] leading-tight text-white-txt1">
+          <p class="m-0 font-inconsolata text-[13px] leading-tight text-theme-txt1">
             {{ valorAnteriorTexto }}
           </p>
         </div>
 
-        <i class="bi bi-arrow-right text-[16px] text-gray-txt3-dark" aria-hidden="true" />
+        <i class="bi bi-arrow-right text-[16px] text-theme-txt3" aria-hidden="true" />
 
         <div class="flex flex-col gap-0.5">
-          <span class="font-inconsolata text-[11px] text-gray-txt2-dark uppercase"
+          <span class="font-inconsolata text-[11px] text-theme-txt2 uppercase"
             >VALOR APÓS MUDANÇA</span
           >
-          <p class="m-0 font-inconsolata text-[13px] leading-tight text-white-txt1">
+          <p class="m-0 font-inconsolata text-[13px] leading-tight text-theme-txt1">
             {{ valorDepoisTexto }}
           </p>
         </div>
@@ -134,7 +134,7 @@ const dataTexto = computed(() => {
 
     <!-- Rodapé -->
     <footer
-      class="flex flex-wrap justify-between items-center gap-x-4 gap-y-1 py-2.5 px-4 border-t border-gray-txt3-dark font-inconsolata text-metadata text-white-txt1"
+      class="flex flex-wrap justify-between items-center gap-x-4 gap-y-1 py-2.5 px-4 border-t border-theme-txt3 font-inconsolata text-metadata text-theme-txt1"
     >
       <span class="whitespace-nowrap">{{ solicitanteTexto }}</span>
       <span v-if="dataTexto" class="whitespace-nowrap">Submetido em {{ dataTexto }}</span>

@@ -182,7 +182,7 @@ h3 {
 }
 .nota,
 small {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -208,20 +208,20 @@ label {
 }
 select {
   padding: 8px;
-  border: 1px solid var(--color-gray-txt3-dark);
+  border: 1px solid var(--theme-txt3);
   border-radius: 5px;
-  background: var(--color-black-bg2);
-  color: var(--color-white-txt1);
+  background: var(--theme-bg2);
+  color: var(--theme-txt-1);
   font: inherit;
 }
 select:focus-visible,
 .tabela-rolagem:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 .tabela-rolagem {
   overflow-x: auto;
-  border: 1px solid var(--color-gray-txt3-dark);
+  border: 1px solid var(--theme-txt3);
   border-radius: 5px;
 }
 table {
@@ -234,12 +234,12 @@ table {
 th,
 td {
   padding: 12px;
-  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
   vertical-align: top;
 }
 thead {
-  background: rgb(255 255 255 / 5%);
-  color: var(--color-gray-txt2-dark);
+  background: color-mix(in srgb, var(--theme-txt-1) 5%, transparent);
+  color: var(--theme-txt2);
 }
 th {
   font-weight: 500;
@@ -260,13 +260,13 @@ th {
 .ajustes li {
   padding: 4px 7px;
   border-radius: 5px;
-  background: rgb(255 255 255 / 7%);
+  background: color-mix(in srgb, var(--theme-txt-1) 7%, transparent);
   font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 tfoot {
-  background: rgb(255 255 255 / 4%);
+  background: color-mix(in srgb, var(--theme-txt-1) 4%, transparent);
 }
 .total th,
 .total td {

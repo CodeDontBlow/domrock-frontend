@@ -198,24 +198,24 @@ function proximaPagina() {
 </script>
 
 <template>
-  <section class="campaign-section w-full min-w-0 text-white-txt1 font-raleway">
+  <section class="campaign-section w-full min-w-0 text-theme-txt1 font-raleway">
     <!-- Header: Filtros de Ordenação -->
     <div class="table-filters flex items-center flex-wrap gap-3 mb-4">
       <div
-        class="filter-group flex items-center gap-2 text-gray-txt2-dark font-inconsolata text-label"
+        class="filter-group flex items-center gap-2 text-theme-txt2 font-inconsolata text-label"
       >
         <label for="ordenar-por">Ordenando por</label>
 
         <select
           id="ordenar-por"
           v-model="ordenarPor"
-          class="filter-select min-h-[36px] py-2 pr-3 pl-2.5 rounded-[5px] outline-none bg-black-bg2 text-white-txt1 font-inconsolata text-label cursor-pointer focus:border-blue border border-transparent"
+          class="filter-select min-h-[36px] py-2 pr-3 pl-2.5 rounded-[5px] outline-none bg-theme-bg2 text-theme-txt1 font-inconsolata text-label cursor-pointer focus:border-highlight-color border border-transparent"
         >
           <option
             v-for="col in colunasOrdenaveis"
             :key="col.chave"
             :value="col.chave"
-            class="bg-black-bg2 text-white-txt1"
+            class="bg-theme-bg2 text-theme-txt1"
           >
             {{ col.rotuloOrdenacao || col.titulo }}
           </option>
@@ -223,23 +223,23 @@ function proximaPagina() {
       </div>
 
       <div
-        class="filter-group flex items-center gap-2 text-gray-txt2-dark font-inconsolata text-label"
+        class="filter-group flex items-center gap-2 text-theme-txt2 font-inconsolata text-label"
       >
         <label for="ordem">em ordem</label>
 
         <select
           id="ordem"
           v-model="ordem"
-          class="filter-select min-h-[36px] py-2 pr-3 pl-2.5 rounded-[5px] outline-none bg-black-bg2 text-white-txt1 font-inconsolata text-label cursor-pointer focus:border-blue border border-transparent"
+          class="filter-select min-h-[36px] py-2 pr-3 pl-2.5 rounded-[5px] outline-none bg-theme-bg2 text-theme-txt1 font-inconsolata text-label cursor-pointer focus:border-highlight-color border border-transparent"
         >
-          <option value="crescente" class="bg-black-bg2 text-white-txt1">Crescente</option>
-          <option value="decrescente" class="bg-black-bg2 text-white-txt1">Decrescente</option>
+          <option value="crescente" class="bg-theme-bg2 text-theme-txt1">Crescente</option>
+          <option value="decrescente" class="bg-theme-bg2 text-theme-txt1">Decrescente</option>
         </select>
       </div>
     </div>
 
     <!-- Tabela de Dados -->
-    <div class="table-container w-full min-w-0 overflow-x-auto bg-black-bg1 text-white-txt1">
+    <div class="table-container w-full min-w-0 overflow-x-auto bg-theme-bg1 text-theme-txt1">
       <table
         class="campaign-table w-full border-collapse text-left text-body leading-[20px]"
         :aria-label="ariaLabel"
@@ -249,7 +249,7 @@ function proximaPagina() {
             <th
               v-for="col in colunas"
               :key="col.chave"
-              class="py-3.5 px-3 max-md:p-2.5 border-b border-gray-txt3-dark text-white-txt1 font-extrabold whitespace-nowrap"
+              class="py-3.5 px-3 max-md:p-2.5 border-b border-theme-txt3 text-theme-txt1 font-extrabold whitespace-nowrap"
               :class="[col.align === 'right' ? 'text-right' : '', col.classe || '']"
             >
               <div
@@ -260,7 +260,7 @@ function proximaPagina() {
                   v-if="col.icone"
                   :class="[
                     col.icone,
-                    'header-icon shrink-0 text-gray-txt2-dark text-[16px] leading-none',
+                    'header-icon shrink-0 text-theme-txt2 text-[16px] leading-none',
                   ]"
                 ></i>
                 <span class="font-raleway font-black">{{ col.titulo }}</span>
@@ -273,7 +273,7 @@ function proximaPagina() {
           <tr
             v-for="(item, index) in dadosPaginados"
             :key="item[chaveId] ?? `${paginaAtual}-${index}`"
-            class="linha-clicavel border-b border-gray-txt3-dark transition-colors duration-200 hover:bg-white/[0.03] cursor-pointer focus-visible:outline-2 focus-visible:outline-blue focus-visible:-outline-offset-2"
+            class="linha-clicavel border-b border-theme-txt3 transition-colors duration-200 hover:bg-white/[0.03] cursor-pointer focus-visible:outline-2 focus-visible:outline-highlight-color focus-visible:-outline-offset-2"
             tabindex="0"
             @click="emit('selecionar', item)"
             @keydown.enter="emit('selecionar', item)"
@@ -281,7 +281,7 @@ function proximaPagina() {
             <td
               v-for="col in colunas"
               :key="col.chave"
-              class="py-4 px-3.5 max-md:p-2.5 overflow-hidden text-ellipsis align-middle whitespace-nowrap text-gray-txt2-dark font-inconsolata text-label leading-[15px]"
+              class="py-4 px-3.5 max-md:p-2.5 overflow-hidden text-ellipsis align-middle whitespace-nowrap text-theme-txt2 font-inconsolata text-label leading-[15px]"
               :class="[col.align === 'right' ? 'text-right' : '', col.classe || '']"
             >
               <slot
@@ -300,7 +300,7 @@ function proximaPagina() {
           <tr v-if="dadosOrdenados.length === 0">
             <td
               :colspan="colunas.length"
-              class="empty-state py-6 px-4 text-gray-txt2-dark text-center whitespace-normal"
+              class="empty-state py-6 px-4 text-theme-txt2 text-center whitespace-normal"
             >
               {{ mensagemVazia }}
             </td>
@@ -317,7 +317,7 @@ function proximaPagina() {
     >
       <button
         type="button"
-        class="pagination-button navigation-button inline-flex items-center justify-center gap-1.5 min-w-[28px] max-sm:min-w-[26px] h-7 py-0 px-2.75 max-sm:px-1.75 border-0 rounded bg-black-bg2 text-white-txt1 font-inconsolata text-label cursor-pointer transition-colors duration-200 hover:enabled:bg-gray-txt3-dark disabled:opacity-45 disabled:cursor-not-allowed"
+        class="pagination-button navigation-button inline-flex items-center justify-center gap-1.5 min-w-[28px] max-sm:min-w-[26px] h-7 py-0 px-2.75 max-sm:px-1.75 border-0 rounded bg-theme-bg2 text-theme-txt1 font-inconsolata text-label cursor-pointer transition-colors duration-200 hover:enabled:bg-theme-txt3 disabled:opacity-45 disabled:cursor-not-allowed"
         :disabled="paginaAtual === 1"
         @click="paginaAnterior"
       >
@@ -329,7 +329,7 @@ function proximaPagina() {
         <template v-for="(pagina, index) in paginasVisiveis" :key="`${pagina}-${index}`">
           <span
             v-if="pagina === '...'"
-            class="pagination-ellipsis inline-flex items-center justify-center min-w-[14px] text-gray-txt2-dark text-label"
+            class="pagination-ellipsis inline-flex items-center justify-center min-w-[14px] text-theme-txt2 text-label"
           >
             ...
           </span>
@@ -340,8 +340,8 @@ function proximaPagina() {
             class="pagination-button page-button inline-flex items-center justify-center gap-1.5 min-w-[28px] max-sm:min-w-[26px] h-7 py-0 px-2.25 max-sm:px-1.75 border-0 rounded font-inconsolata text-label cursor-pointer transition-colors duration-200"
             :class="[
               paginaAtual === pagina
-                ? 'active bg-blue text-black-bg2 font-medium'
-                : 'bg-black-bg2 text-white-txt1 hover:bg-gray-txt3-dark',
+                ? 'active bg-highlight-color text-theme-bg2 font-medium'
+                : 'bg-theme-bg2 text-theme-txt1 hover:bg-theme-txt3',
             ]"
             :aria-current="paginaAtual === pagina ? 'page' : undefined"
             @click="irParaPagina(pagina)"
@@ -353,7 +353,7 @@ function proximaPagina() {
 
       <button
         type="button"
-        class="pagination-button navigation-button inline-flex items-center justify-center gap-1.5 min-w-[28px] max-sm:min-w-[26px] h-7 py-0 px-2.75 max-sm:px-1.75 border-0 rounded bg-black-bg2 text-white-txt1 font-inconsolata text-label cursor-pointer transition-colors duration-200 hover:enabled:bg-gray-txt3-dark disabled:opacity-45 disabled:cursor-not-allowed"
+        class="pagination-button navigation-button inline-flex items-center justify-center gap-1.5 min-w-[28px] max-sm:min-w-[26px] h-7 py-0 px-2.75 max-sm:px-1.75 border-0 rounded bg-theme-bg2 text-theme-txt1 font-inconsolata text-label cursor-pointer transition-colors duration-200 hover:enabled:bg-theme-txt3 disabled:opacity-45 disabled:cursor-not-allowed"
         :disabled="paginaAtual === totalPaginas"
         @click="proximaPagina"
       >

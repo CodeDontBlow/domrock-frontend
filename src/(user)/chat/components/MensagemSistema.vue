@@ -62,7 +62,7 @@ function aoClicarVerResultado(): void {
 .sistema-linha {
   flex: 1;
   height: 1px;
-  background-color: rgb(255 255 255 / 10%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 10%, transparent);
 }
 
 .sistema-conteudo {
@@ -74,22 +74,22 @@ function aoClicarVerResultado(): void {
 }
 
 .sistema-texto {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
   text-align: center;
 }
 
 .sistema-data {
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-size: 12px;
   margin-left: 4px;
 }
 
 .botao-ver-resultado {
   background: transparent;
-  color: var(--color-blue);
-  border: 1px solid color-mix(in srgb, var(--color-blue) 40%, transparent);
+  color: var(--highligh-color);
+  border: 1px solid color-mix(in srgb, var(--highligh-color) 40%, transparent);
   border-radius: 6px;
   padding: 3px 10px;
   font-family: var(--font-raleway);
@@ -100,8 +100,8 @@ function aoClicarVerResultado(): void {
 }
 
 .botao-ver-resultado:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-blue) 15%, transparent);
-  border-color: var(--color-blue);
+  background: color-mix(in srgb, var(--highligh-color) 15%, transparent);
+  border-color: var(--highligh-color);
 }
 
 .botao-ver-resultado:disabled {

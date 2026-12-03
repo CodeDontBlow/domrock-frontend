@@ -12,11 +12,11 @@ const emit = defineEmits<{ escolher: [arquivos: File[]]; remover: [nome: string]
 </script>
 
 <template>
-  <section class="flex flex-col gap-5 rounded-[10px] bg-black-bg2 p-5 md:p-[30px]">
+  <section class="flex flex-col gap-5 rounded-[10px] bg-theme-bg2 p-5 md:p-[30px]">
     <AreaDeEnvio @escolher="emit('escolher', $event)" />
 
     <template v-if="props.escolhidas.length > 0">
-      <p class="font-label text-[14px] text-gray-txt3-dark">
+      <p class="font-label text-[14px] text-theme-txt3">
         Arquivos escolhidos ({{ props.escolhidas.length }})
       </p>
       <ul class="flex flex-col gap-5">
@@ -38,7 +38,7 @@ const emit = defineEmits<{ escolher: [arquivos: File[]]; remover: [nome: string]
     </AlertaErro>
 
     <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-      <p class="flex items-start gap-2 font-label text-[14px] text-gray-txt3-dark">
+      <p class="flex items-start gap-2 font-label text-[14px] text-theme-txt3">
         <i class="bi bi-info-circle text-[16px] leading-4" aria-hidden="true"></i>
         RH e Vendas são obrigatórias em cada mês; a Comissão é opcional e também pode ir sozinha.
         Vários meses vão um depois do outro.
