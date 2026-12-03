@@ -14,8 +14,8 @@ const emit = defineEmits<{ tentarDeNovo: [] }>()
 <template>
   <div class="overflow-x-auto">
     <table class="w-full min-w-[960px] border-collapse text-left">
-      <thead class="font-label text-[14px] text-gray-txt3-dark">
-        <tr class="border-b border-gray-txt3-dark/35">
+      <thead class="font-label text-[14px] text-theme-txt3">
+        <tr class="border-b border-theme-txt3/35">
           <th scope="col" class="w-[166px] py-2.5 pr-2 pl-5 font-normal">Competência</th>
           <th scope="col" class="w-[206px] px-2 py-2.5 font-normal">Enviada em</th>
           <th scope="col" class="w-[156px] px-2 py-2.5 font-normal">Por</th>
@@ -42,7 +42,7 @@ const emit = defineEmits<{ tentarDeNovo: [] }>()
 
       <tbody v-else-if="props.envios.length === 0">
         <tr>
-          <td colspan="6" class="px-5 py-10 text-center font-label text-[14px] text-gray-txt2-dark">
+          <td colspan="6" class="px-5 py-10 text-center font-label text-[14px] text-theme-txt2">
             {{
               props.carregando
                 ? 'Carregando...'
@@ -57,24 +57,24 @@ const emit = defineEmits<{ tentarDeNovo: [] }>()
           v-for="envio in props.envios"
           :key="envio.id"
           data-teste="envio"
-          class="border-b border-gray-txt3-dark/35"
+          class="border-b border-theme-txt3/35"
         >
           <td class="py-3.5 pr-2 pl-5 text-[16px] leading-5">
             {{ formatarCompetencia(envio.competencia) }}
           </td>
-          <td class="px-2 py-3.5 font-label text-[14px] text-gray-txt2-dark">
+          <td class="px-2 py-3.5 font-label text-[14px] text-theme-txt2">
             {{ formatarDataHora(envio.criada_em) }}
           </td>
           <td class="px-2 py-3.5 text-[16px] leading-5">{{ envio.usuario ?? '—' }}</td>
           <td class="px-2 py-3.5"><SituacaoImportacao :situacao="envio.status" /></td>
-          <td class="px-2 py-3.5 font-label text-[14px] text-gray-txt2-dark">
+          <td class="px-2 py-3.5 font-label text-[14px] text-theme-txt2">
             {{ linhasGravadas(envio) }}
           </td>
           <td class="py-3.5 pr-5 pl-2 text-right">
             <RouterLink
               v-if="envio.status !== 'PROCESSANDO'"
               :to="{ name: 'importar-relatorio', params: { id: envio.id } }"
-              class="font-label text-[14px] text-blue hover:underline focus-visible:outline-2 focus-visible:outline-blue"
+              class="font-label text-[14px] text-highlight-color hover:underline focus-visible:outline-2 focus-visible:outline-highlight-color"
             >
               Ver relatório
             </RouterLink>

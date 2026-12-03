@@ -35,8 +35,8 @@ const html = computed(() => (props.papel === 'agente' ? renderizarMarkdown(props
     :class="`speech-bubble--${papel}`"
     :role="papel === 'erro' ? 'alert' : undefined"
   >
-    <!-- Texto escuro só no balão azul do usuário: o de erro tem fundo transparente sobre a página escura. -->
-    <p class="text-body font-raleway" :class="{ 'text-black-bg1': papel === 'usuario' }">
+    <!-- Texto contrastante só no balão destacado do usuário: o de erro tem fundo transparente sobre o tema. -->
+    <p class="text-body font-raleway" :class="{ 'text-theme-bg1': papel === 'usuario' }">
       {{ message }}
     </p>
   </div>
@@ -50,7 +50,7 @@ const html = computed(() => (props.papel === 'agente' ? renderizarMarkdown(props
   padding: 10px 15px;
   border-radius: 15px;
   border-bottom-right-radius: 0;
-  background-color: var(--color-blue);
+  background-color: var(--highligh-color);
   line-height: 1.2;
   white-space: pre-wrap;
 }
@@ -62,7 +62,7 @@ const html = computed(() => (props.papel === 'agente' ? renderizarMarkdown(props
   padding: 4px 0;
   border-radius: 0;
   background-color: transparent;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
   white-space: normal;
 }
@@ -88,7 +88,7 @@ const html = computed(() => (props.papel === 'agente' ? renderizarMarkdown(props
   border-radius: 6px;
   background-color: transparent;
   box-shadow: inset 3px 0 0 var(--color-red);
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
   font-size: 14px;
   line-height: 1.5;
@@ -107,11 +107,11 @@ const html = computed(() => (props.papel === 'agente' ? renderizarMarkdown(props
 .sistema-linha {
   flex: 1;
   height: 1px;
-  background-color: rgb(255 255 255 / 10%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 10%, transparent);
 }
 
 .sistema-texto {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 12px;
   white-space: nowrap;

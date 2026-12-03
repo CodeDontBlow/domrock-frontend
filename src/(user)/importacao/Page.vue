@@ -49,11 +49,11 @@ function abrirRelatorioDoMesUnico(): void {
 
 <template>
   <div
-    class="mx-auto flex w-full flex-col gap-[35px] px-4 py-10 font-raleway text-white-txt1 lg:px-32 lg:py-20"
+    class="mx-auto flex w-full flex-col gap-[35px] px-4 py-10 font-raleway text-theme-txt1 lg:px-32 lg:py-20"
   >
     <header class="flex flex-col gap-3">
       <h1 class="font-forum text-[44px] leading-11">Importar base do mês</h1>
-      <p class="text-[16px] leading-5 text-gray-txt2-dark">
+      <p class="text-[16px] leading-5 text-theme-txt2">
         Envie as planilhas do mês para a base das simulações. Se houver pendência impeditiva, nada é
         gravado e você corrige a planilha e envia de novo.
       </p>

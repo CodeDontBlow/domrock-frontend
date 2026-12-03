@@ -22,17 +22,17 @@ function aoSoltar(evento: DragEvent): void {
 
 <template>
   <label
-    class="flex cursor-pointer flex-col items-center gap-2.5 rounded-[8px] border border-dashed bg-black-bg1 px-4 py-10 text-center transition-colors focus-within:outline-2 focus-within:outline-blue"
-    :class="arrastando ? 'border-blue' : 'border-gray-txt3-dark'"
+    class="flex cursor-pointer flex-col items-center gap-2.5 rounded-[8px] border border-dashed bg-theme-bg1 px-4 py-10 text-center transition-colors focus-within:outline-2 focus-within:outline-highlight-color"
+    :class="arrastando ? 'border-highlight-color' : 'border-theme-txt3'"
     @dragover.prevent="arrastando = true"
     @dragleave="arrastando = false"
     @drop.prevent="aoSoltar"
   >
-    <i class="bi bi-cloud-arrow-up text-[36px] leading-9 text-blue" aria-hidden="true"></i>
-    <span class="font-raleway text-[18px] leading-5 font-medium! text-white-txt1">
+    <i class="bi bi-cloud-arrow-up text-[36px] leading-9 text-highlight-color" aria-hidden="true"></i>
+    <span class="font-raleway text-[18px] leading-5 font-medium! text-theme-txt1">
       Arraste as planilhas aqui ou clique para escolher
     </span>
-    <span class="font-label text-[14px] text-gray-txt2-dark">
+    <span class="font-label text-[14px] text-theme-txt2">
       Só .xlsx. O nome diz o tipo e o mês: BASE RH_OUT25.xlsx · BASE_VENDAS_OUT25.xlsx ·
       BASE_COMMISS_OUT25.xlsx
     </span>

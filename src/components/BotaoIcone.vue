@@ -32,7 +32,7 @@ const emit = defineEmits<{ click: [] }>()
   border: none;
   border-radius: 8px;
   background: none;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 16px;
   cursor: pointer;
   transition:
@@ -42,12 +42,12 @@ const emit = defineEmits<{ click: [] }>()
 
 .botao-icone:hover,
 .botao-icone:focus-visible {
-  background-color: rgb(255 255 255 / 8%);
-  color: var(--color-white-txt1);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
+  color: var(--theme-txt-1);
 }
 
 .botao-icone:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 1px;
 }
 
@@ -56,8 +56,8 @@ const emit = defineEmits<{ click: [] }>()
   z-index: 10;
   padding: 5px 8px;
   border-radius: 6px;
-  background-color: var(--color-white-txt1);
-  color: var(--color-black-bg1);
+  background-color: var(--theme-txt-1);
+  color: var(--theme-bg1);
   font-family: var(--font-raleway);
   font-size: 12px;
   font-weight: 500;

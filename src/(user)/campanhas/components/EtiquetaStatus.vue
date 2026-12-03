@@ -50,28 +50,28 @@ const desc = computed(() => descreverStatus(props.status))
 }
 
 .status--rascunho {
-  background-color: rgb(169 173 181 / 15%);
-  color: var(--color-gray-txt2-dark);
+  background-color: color-mix(in srgb, var(--theme-txt2) 15%);
+  color: var(--theme-txt2);
 }
 
 .status--aguardando {
-  background-color: rgb(250 163 83 / 15%);
+  background-color: color-mix(in srgb, var(--color-orange) 15%);
   color: var(--color-orange);
 }
 
 .status--aprovada {
-  background-color: rgb(100 192 115 / 15%);
-  color: var(--color-green);
+  background-color: color-mix(in srgb, var(--highlight-color) 15%);
+  color: var(--highlight-color);
 }
 
 .status--reprovada {
-  background-color: rgb(240 98 96 / 15%);
+  background-color: color-mix(in srgb, var(--color-red) 15%);
   color: var(--color-red);
 }
 
 .status--arquivada {
-  background-color: rgb(169 173 181 / 10%);
-  color: var(--color-gray-txt3-dark);
+  background-color: color-mix(in srgb, var(--theme-txt3) 15%);
+  color: var(--theme-txt3);
 }
 
 .etiqueta--vigencia {
@@ -80,12 +80,12 @@ const desc = computed(() => descreverStatus(props.status))
 }
 
 .etiqueta--vigente {
-  background-color: rgb(100 192 115 / 10%);
-  color: var(--color-green);
+  background-color: color-mix(in srgb, var(--highlight-color) 30%);
+  color: var(--highlight-color);
 }
 
 .etiqueta--encerrada {
-  background-color: rgb(169 173 181 / 10%);
-  color: var(--color-gray-txt3-dark);
+  background-color: color-mix(in srgb, var(--theme-txt3) 15%);
+  color: var(--theme-txt3);
 }
 </style>

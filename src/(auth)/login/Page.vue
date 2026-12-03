@@ -5,6 +5,8 @@ import { isAxiosError } from 'axios'
 import { router } from '@/router/index'
 import { login } from '@/services/auth.ts'
 import { rotaInicial } from '@/composables/usePerfil'
+import { useTemaStore } from '@/stores/tema.ts'
+import { storeToRefs } from 'pinia'
 
 // AUTH
 // ==============================
@@ -50,7 +52,7 @@ const submeterLogin = async () => {
 const showPassword = ref(false)
 
 // Definir o pageColor como o tema salvo no localStorage e usar isso somente como fallback caso não tenha tema salvo
-const colorPalette = ['red', 'orange', 'green', 'blue', 'purple']
+const colorPalette = ['red', 'orange', 'highlight-color', 'highlight-color', 'purple']
 const randomColor = colorPalette[Math.floor(Math.random() * colorPalette.length)]
 const pageColor = ref(randomColor)
 
@@ -65,18 +67,21 @@ const dispararErro = async (mensagem: string) => {
   await nextTick()
   erro.value = mensagem
 }
+
+const temaStore = useTemaStore()
+const { corDestaqueHex, coresHex } = storeToRefs(temaStore)
 </script>
 
 <template>
-  <Particles profile="clean-flying-points" :config="{ colorA: pageColor, colorB: pageColor }" />
+  <Particles profile="clean-flying-points" :config="{ colorA: pageColor, colorB: pageColor, bg: coresHex['theme-bg1'] }" />
 
   <div
     id="container"
     :style="pageTheme"
-    class="bg-black-bg1 w-250 h-150 flex rounded-2xl shadow-2xl border-black-bg2 border transition-colors duration-[5000ms] ease-out"
+    class="bg-theme-bg1 w-250 h-150 flex rounded-2xl shadow-2xl border-theme-bg2 border transition-colors duration-[5000ms] ease-out"
   >
-    <aside class="relative isolate flex-1 rounded-l-2xl border-r border-black-bg2">
-      <Particles :profile="profile" :config="{ colorA: pageColor, colorB: pageColor }" />
+    <aside class="relative isolate flex-1 rounded-l-2xl border-r border-theme-bg2">
+      <Particles :profile="profile" :config="{ colorA: pageColor, colorB: pageColor, bg: coresHex['theme-bg1'] }" />
     </aside>
 
     <div :style="pageTheme" class="flex flex-col flex-1 p-10 justify-between">
@@ -89,7 +94,7 @@ const dispararErro = async (mensagem: string) => {
           <p class="text-body">
             Use as credenciais que foram atribuidas a você para entrar no sistema!
           </p>
-          <p class="text-metadata text-gray-txt2-dark">
+          <p class="text-metadata text-theme-txt2">
             Se você não tiver acesso as suas credenciais, converse com o responsável pelo
             gerenciamento do sistema CampLana na sua empresa.
           </p>
@@ -102,14 +107,14 @@ const dispararErro = async (mensagem: string) => {
               v-model="email"
               id="email"
               placeholder="exemplo@email.com"
-              class="text-body bg-black-bg2 px-3 py-2 rounded focus:outline focus:outline-[var(--color)]"
+              class="text-body bg-theme-bg2 px-3 py-2 rounded focus:outline focus:outline-[var(--color)]"
             />
           </div>
           <div class="flex flex-col gap-2">
             <label for="password" class="text-label">Senha</label>
 
             <div
-              class="flex bg-black-bg2 px-3 py-2 pr-0 rounded has-[input:focus]:outline has-[input:focus]:outline-[var(--color)] transition-colors ease-out has-[button:active]:text-[var(--color)]"
+              class="flex bg-theme-bg2 px-3 py-2 pr-0 rounded has-[input:focus]:outline has-[input:focus]:outline-[var(--color)] transition-colors ease-out has-[button:active]:text-[var(--color)]"
             >
               <input
                 :type="showPassword ? 'text' : 'password'"
@@ -129,13 +134,13 @@ const dispararErro = async (mensagem: string) => {
             </div>
             <a
               href=""
-              class="text-metadata text-[var(--color)] self-end underline! p-2 hover:text-white-txt1"
+              class="text-metadata text-[var(--color)] self-end underline! p-2 hover:text-theme-txt1"
               >Esqueci minha senha</a
             >
 
             <div
               v-if="erro != ''"
-              class="flex items-center gap-3 bg-black-bg2 px-4 py-1 rounded border-l-3 border-red"
+              class="flex items-center gap-3 bg-theme-bg2 px-4 py-1 rounded border-l-3 border-red"
               :class="erro != '' && 'animate-[shake_ease-out_250ms]'"
             >
               <i class="bi bi-exclamation-triangle-fill text-red"></i>
@@ -149,9 +154,9 @@ const dispararErro = async (mensagem: string) => {
         form="login"
         type="submit"
         :disabled="isLoading"
-        class="bg-[var(--color)] rounded p-2 text-body self-end w-2/4 hover:cursor-pointer transform transition hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:transform-none"
+        class="bg-[var(--color)] rounded p-2 text-body text-theme-bg1 self-end w-2/4 hover:cursor-pointer transform transition hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:transform-none"
         :class="{
-          'bg-black-bg2 cursor-wait transform-none! translate-y-none!': isLoading,
+          'bg-theme-bg2 cursor-wait transform-none! translate-y-none!': isLoading,
         }"
       >
         {{ isLoading ? 'Entrando' : 'Entrar' }}

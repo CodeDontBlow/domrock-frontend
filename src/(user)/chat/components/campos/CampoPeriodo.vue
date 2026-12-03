@@ -1,9 +1,14 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { getActivePinia } from 'pinia'
 import { VueDatePicker, type PresetDate } from '@vuepic/vue-datepicker'
 import '@vuepic/vue-datepicker/dist/main.css'
 import { ptBR } from 'date-fns/locale'
+import { useTemaStore } from '@/stores/tema'
 import type { Periodo } from '../../types'
+
+const temaStore = getActivePinia() ? useTemaStore() : null
+const ehDark = computed(() => (temaStore ? temaStore.ehDark : true))
 
 // Calendário de intervalo no lugar dos dois <input type="date"> nativos, que mostravam a data
 // no formato do sistema (10/31/2025 em inglês) e não diziam quais meses existem na base.
@@ -53,7 +58,7 @@ function alterar(valor: string[] | null): void {
     :class="{ 'campo-periodo--faltando': faltando }"
     :range="{ partialRange: false }"
     auto-apply
-    dark
+    :dark="ehDark"
     model-type="yyyy-MM-dd"
     :locale="ptBR"
     :formats="{ input: 'dd/MM/yyyy' }"
@@ -72,24 +77,29 @@ function alterar(valor: string[] | null): void {
 /* Tema do calendário nas cores do CampLana (fica fora do escopo: o menu é renderizado à parte).
    Na v14 a classe é .dp--theme-dark (a documentação ainda cita .dp__theme_dark); o :root dá
    especificidade para vencer o main.css da biblioteca, que pode carregar depois. */
-:root .dp--theme-dark {
-  --dp-background-color: var(--color-black-bg1);
-  --dp-text-color: var(--color-white-txt1);
-  --dp-hover-color: rgb(255 255 255 / 8%);
-  --dp-hover-text-color: var(--color-white-txt1);
-  --dp-hover-icon-color: var(--color-white-txt1);
-  --dp-primary-color: var(--color-blue);
-  --dp-primary-text-color: var(--color-black-bg1);
-  --dp-secondary-color: var(--color-gray-txt3-dark);
-  --dp-border-color: transparent;
-  --dp-menu-border-color: rgb(255 255 255 / 10%);
-  --dp-border-color-hover: rgb(255 255 255 / 20%);
-  --dp-border-color-focus: var(--color-blue);
+:root .dp--theme-dark,
+:root .dp--theme-light {
+  --dp-background-color: var(--theme-bg1);
+  --dp-text-color: var(--theme-txt-1);
+  --dp-hover-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
+  --dp-hover-text-color: var(--theme-txt-1);
+  --dp-hover-icon-color: var(--theme-txt-1);
+  --dp-primary-color: var(--highligh-color);
+  --dp-primary-text-color: var(--theme-bg1);
+  --dp-secondary-color: var(--theme-txt3);
+  --dp-border-color: color-mix(in srgb, var(--theme-txt-1) 10%, transparent);
+  --dp-menu-border-color: color-mix(in srgb, var(--theme-txt-1) 12%, transparent);
+  --dp-border-color-hover: color-mix(in srgb, var(--theme-txt-1) 22%, transparent);
+  --dp-border-color-focus: var(--highligh-color);
   --dp-disabled-color: transparent;
-  --dp-disabled-color-text: rgb(255 255 255 / 22%);
-  --dp-icon-color: var(--color-gray-txt2-dark);
-  --dp-range-between-dates-background-color: rgb(0 180 241 / 16%);
-  --dp-range-between-dates-text-color: var(--color-white-txt1);
+  --dp-disabled-color-text: color-mix(in srgb, var(--theme-txt-1) 24%, transparent);
+  --dp-icon-color: var(--theme-txt2);
+  --dp-range-between-dates-background-color: color-mix(
+    in srgb,
+    var(--highligh-color) 16%,
+    transparent
+  );
+  --dp-range-between-dates-text-color: var(--theme-txt-1);
   --dp-range-between-border-color: transparent;
   --dp-font-family: var(--font-raleway);
   --dp-font-size: 14px;

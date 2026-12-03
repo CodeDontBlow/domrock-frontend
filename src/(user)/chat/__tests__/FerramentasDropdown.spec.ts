@@ -102,12 +102,12 @@ describe('FerramentasDropdown', () => {
     const iconeRegra = wrapper.find('i.bi-sliders2')
     const iconeErro = wrapper.find('i.bi-tools')
 
-    expect(iconeBanco.classes()).toContain('text-blue')
-    expect(iconeRegra.classes()).toContain('text-blue')
+    expect(iconeBanco.classes()).toContain('text-highligh-color')
+    expect(iconeRegra.classes()).toContain('text-highligh-color')
     expect(iconeErro.classes()).toContain('text-red')
   })
 
-  it('aplica hover vermelho no texto e chevron quando há erro e azul no sucesso', async () => {
+  it('aplica hover vermelho no texto e chevron quando há erro e destaque no sucesso', async () => {
     const wrapper = mount(FerramentasDropdown, {
       props: { events: eventosExemplo },
     })
@@ -117,7 +117,7 @@ describe('FerramentasDropdown', () => {
     const textoSucesso = botoes[0]!.find('span.truncate')
     const textoErro = botoes[2]!.find('span.truncate')
 
-    expect(textoSucesso.classes()).toContain('group-hover/tool:text-blue')
+    expect(textoSucesso.classes()).toContain('group-hover/tool:text-highligh-color')
     expect(textoErro.classes()).toContain('group-hover/tool:text-red')
   })
 

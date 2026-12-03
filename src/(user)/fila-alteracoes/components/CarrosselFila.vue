@@ -75,7 +75,7 @@ function avancar() {
   <div class="carrossel-bloco flex flex-col gap-4 w-full">
     <!-- Mini cabeçalho com contador e setas -->
     <div class="mini-header flex justify-between items-center font-raleway">
-      <div class="info-contador flex items-center gap-2 text-white-txt1 text-body">
+      <div class="info-contador flex items-center gap-2 text-theme-txt1 text-body">
         <span class="texto-contador text-body leading-[20px]">
           Visualizando {{ posicaoAtual }}/{{ total }} Solicitações
         </span>
@@ -84,7 +84,7 @@ function avancar() {
       <div v-if="total > 0" class="controles-navegacao flex items-center gap-2">
         <button
           type="button"
-          class="btn-seta flex items-center justify-center w-8 h-8 border border-gray-txt3-dark rounded-full bg-transparent text-white-txt1 cursor-pointer transition-all duration-150 hover:enabled:border-blue hover:enabled:text-blue hover:enabled:bg-blue/10 disabled:opacity-35 disabled:cursor-not-allowed"
+          class="btn-seta flex items-center justify-center w-8 h-8 border border-theme-txt3 rounded-full bg-transparent text-theme-txt1 cursor-pointer transition-all duration-150 hover:enabled:border-highlight-color hover:enabled:text-highlight-color hover:enabled:bg-highlight-color/10 disabled:opacity-35 disabled:cursor-not-allowed"
           aria-label="Voltar para a solicitação anterior"
           :disabled="indiceAtual <= 0"
           @click="retroceder"
@@ -94,7 +94,7 @@ function avancar() {
 
         <button
           type="button"
-          class="btn-seta flex items-center justify-center w-8 h-8 border border-gray-txt3-dark rounded-full bg-transparent text-white-txt1 cursor-pointer transition-all duration-150 hover:enabled:border-blue hover:enabled:text-blue hover:enabled:bg-blue/10 disabled:opacity-35 disabled:cursor-not-allowed"
+          class="btn-seta flex items-center justify-center w-8 h-8 border border-theme-txt3 rounded-full bg-transparent text-theme-txt1 cursor-pointer transition-all duration-150 hover:enabled:border-highlight-color hover:enabled:text-highlight-color hover:enabled:bg-highlight-color/10 disabled:opacity-35 disabled:cursor-not-allowed"
           aria-label="Avançar para a próxima solicitação"
           :disabled="indiceAtual >= total - 1"
           @click="avancar"
@@ -121,15 +121,15 @@ function avancar() {
 }
 
 .trilho-carrossel::-webkit-scrollbar-track {
-  background: var(--color-black-bg1);
+  background: var(--color-theme-bg1);
 }
 
 .trilho-carrossel::-webkit-scrollbar-thumb {
-  background: var(--color-black-bg2);
+  background: var(--color-theme-bg2);
   border-radius: 3px;
 }
 
 .trilho-carrossel::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gray-txt3-dark);
+  background: var(--color-theme-txt3);
 }
 </style>

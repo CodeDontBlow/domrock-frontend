@@ -242,7 +242,7 @@ onMounted(carregarPassadas)
   padding: 40px 16px 32px;
   box-sizing: border-box;
 
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
 }
 
@@ -290,7 +290,7 @@ onMounted(carregarPassadas)
   gap: 12px;
   margin: 0;
   padding: 24px 0;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-size: var(--text-body);
 }
 
@@ -300,10 +300,10 @@ onMounted(carregarPassadas)
 
 .estado-fila-acao {
   padding: 6px 12px;
-  border: 1px solid var(--color-gray-txt3-dark);
+  border: 1px solid var(--color-theme-txt3);
   border-radius: 999px;
   background: none;
-  color: var(--color-white-txt1);
+  color: var(--color-theme-txt1);
   font-family: var(--font-raleway);
   font-size: var(--text-label);
   cursor: pointer;
@@ -311,12 +311,12 @@ onMounted(carregarPassadas)
 
 .estado-fila-acao:hover,
 .estado-fila-acao:focus-visible {
-  border-color: var(--color-blue);
+  border-color: var(--color-highlight-color);
 }
 
 .section-description {
   margin: 0;
-  color: var(--color-gray-txt2-dark);
+  color: var(--color-theme-txt2);
   font-size: var(--text-body);
   line-height: 1.5;
   font-weight: 400;

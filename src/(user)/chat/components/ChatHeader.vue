@@ -112,8 +112,8 @@ const mostrarBotao = computed<boolean>(
   box-sizing: border-box;
   padding: 15px 24px;
   gap: 10px;
-  background-color: var(--color-black-bg1);
-  border-bottom: 2px solid var(--color-black-bg2);
+  background-color: var(--theme-bg1);
+  border-bottom: 2px solid var(--theme-bg2);
   width: 100%;
 }
 
@@ -134,7 +134,7 @@ const mostrarBotao = computed<boolean>(
 
 /* Título: Inconsolata Bold 20px, line-height 22px, Texto1, reticências quando não couber */
 .chat-header-nome {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-inconsolata);
   font-size: 20px;
   font-weight: 700;
@@ -146,15 +146,15 @@ const mostrarBotao = computed<boolean>(
 }
 
 .chat-header-versao {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-inconsolata);
   font-size: 12px;
   white-space: nowrap;
 }
 
-/* Data: Inconsolata Light 12px, Texto3 (#747981) */
+/* Data: Inconsolata Light 12px, Texto3 */
 .chat-header-data {
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-family: var(--font-inconsolata);
   font-weight: 300;
   font-size: 12px;
@@ -178,7 +178,7 @@ const mostrarBotao = computed<boolean>(
 }
 
 .chat-header-btn:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 
@@ -191,12 +191,12 @@ const mostrarBotao = computed<boolean>(
   justify-content: center;
   border-radius: 100px;
   background: transparent;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   padding: 0;
 }
 
 .chat-header-btn--sliders:hover:not(:disabled) {
-  background-color: rgb(255 255 255 / 8%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .chat-header-btn--sliders:disabled {
@@ -211,12 +211,12 @@ const mostrarBotao = computed<boolean>(
   gap: 10px;
   padding: 10px 15px;
   border-radius: 5px;
-  background-color: var(--color-black-bg2);
-  color: var(--color-white-txt1);
+  background-color: var(--theme-bg2);
+  color: var(--theme-txt-1);
 }
 
 .chat-header-btn--compartilhar:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--color-black-bg2) 80%, white);
+  background-color: color-mix(in srgb, var(--theme-bg2) 85%, var(--theme-txt-1));
 }
 
 .chat-header-btn--compartilhar:disabled {

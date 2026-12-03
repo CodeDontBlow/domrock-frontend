@@ -30,14 +30,14 @@ function planilhas(mes: MesDaFila): string {
 </script>
 
 <template>
-  <section class="flex flex-col gap-5 rounded-[10px] bg-black-bg2 p-5 md:p-[30px]">
+  <section class="flex flex-col gap-5 rounded-[10px] bg-theme-bg2 p-5 md:p-[30px]">
     <div class="flex items-center justify-between gap-4">
       <h2 class="text-[24px] leading-7 font-medium!">
         {{ props.enviando ? 'Importação em andamento' : 'Importação terminada' }}
       </h2>
       <SituacaoImportacao v-if="props.enviando" situacao="PROCESSANDO" />
     </div>
-    <p class="font-label text-[14px] text-gray-txt3-dark">{{ resumo }}</p>
+    <p class="font-label text-[14px] text-theme-txt3">{{ resumo }}</p>
     <BarraDeProgresso v-if="props.enviando" />
 
     <ul v-if="umMes" class="flex flex-col gap-2.5">
@@ -50,14 +50,14 @@ function planilhas(mes: MesDaFila): string {
         v-for="mes in props.fila"
         :key="mes.competencia ?? mes.jobId ?? ''"
         data-teste="mes-da-fila"
-        class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-gray-txt3-dark/35 px-1 py-3"
+        class="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-theme-txt3/35 px-1 py-3"
       >
         <span class="w-[150px] text-[16px] leading-5">{{
           formatarCompetencia(mes.competencia)
         }}</span>
         <span
           v-if="mes.arquivos.length"
-          class="w-[120px] font-label text-[14px] text-gray-txt2-dark"
+          class="w-[120px] font-label text-[14px] text-theme-txt2"
           >{{ planilhas(mes) }}</span
         >
         <SituacaoImportacao :situacao="mes.situacao" class="w-[170px]" />
@@ -66,7 +66,7 @@ function planilhas(mes: MesDaFila): string {
           <RouterLink
             v-if="temRelatorio(mes)"
             :to="{ name: 'importar-relatorio', params: { id: mes.jobId } }"
-            class="font-label text-[14px] text-blue hover:underline focus-visible:outline-2 focus-visible:outline-blue"
+            class="font-label text-[14px] text-highlight-color hover:underline focus-visible:outline-2 focus-visible:outline-highlight-color"
           >
             Ver relatório
           </RouterLink>
@@ -78,7 +78,7 @@ function planilhas(mes: MesDaFila): string {
 
     <p
       v-if="props.enviando"
-      class="flex items-start gap-2 font-label text-[14px] text-gray-txt2-dark"
+      class="flex items-start gap-2 font-label text-[14px] text-theme-txt2"
     >
       <i class="bi bi-info-circle text-[16px] leading-4" aria-hidden="true"></i>
       {{ dicaDeSaida }}

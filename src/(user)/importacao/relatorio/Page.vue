@@ -35,19 +35,19 @@ onMounted(carregar)
 
 <template>
   <div
-    class="mx-auto flex w-full flex-col gap-[30px] px-4 py-10 font-raleway text-white-txt1 lg:px-32 lg:py-20"
+    class="mx-auto flex w-full flex-col gap-[30px] px-4 py-10 font-raleway text-theme-txt1 lg:px-32 lg:py-20"
   >
     <header class="flex flex-col gap-3">
       <RouterLink
         :to="{ name: 'importar' }"
-        class="flex w-fit items-center gap-1.5 font-label text-[14px] text-blue hover:underline focus-visible:outline-2 focus-visible:outline-blue"
+        class="flex w-fit items-center gap-1.5 font-label text-[14px] text-highlight-color hover:underline focus-visible:outline-2 focus-visible:outline-highlight-color"
       >
         <i class="bi bi-chevron-left text-[14px] leading-none" aria-hidden="true"></i>
         Importar base do mês
       </RouterLink>
       <template v-if="job">
         <h1 class="font-forum text-[44px] leading-11">{{ tituloDoEnvio(job) }}</h1>
-        <p class="text-[16px] leading-5 text-gray-txt2-dark">{{ metaDoEnvio(job) }}</p>
+        <p class="text-[16px] leading-5 text-theme-txt2">{{ metaDoEnvio(job) }}</p>
       </template>
     </header>
 
@@ -57,13 +57,13 @@ onMounted(carregar)
       </p>
       <BotaoTexto variante="vazado" @click="carregar">Tentar de novo</BotaoTexto>
     </div>
-    <p v-else-if="!job" class="font-label text-[14px] text-gray-txt2-dark">Carregando...</p>
+    <p v-else-if="!job" class="font-label text-[14px] text-theme-txt2">Carregando...</p>
 
     <template v-else>
       <div
         v-if="alerta"
         role="alert"
-        class="flex items-center gap-3 rounded-[3px] border border-red bg-black-bg2 px-4 py-3.5"
+        class="flex items-center gap-3 rounded-[3px] border border-red bg-theme-bg2 px-4 py-3.5"
       >
         <i
           class="bi bi-exclamation-triangle-fill text-[18px] leading-none text-red"

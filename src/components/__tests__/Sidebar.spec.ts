@@ -6,6 +6,7 @@ import Sidebar from '../Sidebar.vue'
 import { useChatStore } from '@/(user)/chat/stores/chat'
 import { definirServicoSeusChats } from '@/(user)/campanhas/useSeusChats'
 import { FakeServicoCampanhas, resumoBlackFriday } from '@/(user)/campanhas/__tests__/fakes'
+import { useTemaStore } from '@/stores/tema'
 
 const rotasNavegadas: unknown[] = []
 const mockPush = vi.fn((rota: unknown) => {
@@ -88,6 +89,34 @@ describe('Sidebar.vue (Item 6 e 7)', () => {
     const wrapper = mount(Sidebar)
     await flushPromises()
     expect(wrapper.find('.sidebar-chats').exists()).toBe(false)
+  })
+
+  it('exibe a logo da cor selecionada recolhida e permite reabrir a barra', async () => {
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: true,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }))
+
+    const wrapper = mount(Sidebar)
+    await nextTick()
+
+    expect(wrapper.find('.logo-button').exists()).toBe(true)
+    expect(wrapper.find('.toggle-btn').exists()).toBe(false)
+
+    const logoAzul = wrapper.find('.logo').attributes('src')
+    useTemaStore().definirCorDestaque('green')
+    await nextTick()
+    expect(wrapper.find('.logo').attributes('src')).not.toBe(logoAzul)
+
+    await wrapper.find('.logo-button').trigger('click')
+    expect(wrapper.find('.sidebar').classes()).not.toContain('sidebar--collapsed')
+    expect(wrapper.find('.logo-button').exists()).toBe(false)
   })
 
   it('não carrega Seus Chats quando o perfil for ADMIN (item B5)', async () => {

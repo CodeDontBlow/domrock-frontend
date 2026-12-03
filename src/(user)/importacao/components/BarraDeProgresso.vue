@@ -5,12 +5,12 @@
 
 <template>
   <div
-    class="relative h-1.5 w-full overflow-hidden rounded-[3px] bg-black-bg1"
+    class="relative h-1.5 w-full overflow-hidden rounded-[3px] bg-theme-bg1"
     role="progressbar"
     aria-label="Importação em andamento"
   >
     <div
-      class="barra absolute top-0 left-0 h-1.5 w-[30%] rounded-[3px] bg-linear-to-r from-blue to-green"
+      class="barra absolute top-0 left-0 h-1.5 w-[30%] rounded-[3px] bg-linear-to-r from-highlight-color to-highlight-color"
     ></div>
   </div>
 </template>

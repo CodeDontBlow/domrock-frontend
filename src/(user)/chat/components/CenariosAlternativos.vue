@@ -70,14 +70,14 @@ function efeito(cenario: CenarioAlternativo): string {
 }
 
 .cenarios-titulo {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 13px;
   font-weight: 500;
 }
 
 .cenarios-lista {
   margin-top: 8px;
-  border: 1px solid rgb(255 255 255 / 8%);
+  border: 1px solid color-mix(in srgb, var(--theme-txt-1) 10%, transparent);
   border-radius: 8px;
 }
 
@@ -90,7 +90,7 @@ function efeito(cenario: CenarioAlternativo): string {
 }
 
 .cenario + .cenario {
-  border-top: 1px solid rgb(255 255 255 / 8%);
+  border-top: 1px solid color-mix(in srgb, var(--theme-txt-1) 10%, transparent);
 }
 
 .cenario-nome {
@@ -100,7 +100,7 @@ function efeito(cenario: CenarioAlternativo): string {
 
 .cenario-detalhe {
   margin-top: 2px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 13px;
 }
 
@@ -121,7 +121,7 @@ function efeito(cenario: CenarioAlternativo): string {
 }
 
 .positivo {
-  color: var(--color-green);
+  color: var(--highligh-color);
 }
 
 .negativo {
@@ -130,10 +130,10 @@ function efeito(cenario: CenarioAlternativo): string {
 
 .cenario-aplicar {
   padding: 7px 12px;
-  border: 1px solid rgb(0 180 241 / 50%);
+  border: 1px solid color-mix(in srgb, var(--highligh-color) 50%, transparent);
   border-radius: 6px;
   background: transparent;
-  color: var(--color-blue);
+  color: var(--highligh-color);
   font-family: var(--font-raleway);
   font-size: 13px;
   white-space: nowrap;
@@ -142,11 +142,11 @@ function efeito(cenario: CenarioAlternativo): string {
 }
 
 .cenario-aplicar:hover {
-  background-color: rgb(0 180 241 / 12%);
+  background-color: color-mix(in srgb, var(--highligh-color) 12%, transparent);
 }
 
 .cenario-aplicar:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 

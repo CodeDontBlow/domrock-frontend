@@ -126,7 +126,7 @@ function alternarOpcao(id: string): void {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
   font-weight: 500;
@@ -159,10 +159,10 @@ function alternarOpcao(id: string): void {
 
 .opcao {
   padding: 4px 10px;
-  border: 1px solid rgb(255 255 255 / 10%);
+  border: 1px solid color-mix(in srgb, var(--theme-txt-1) 12%, transparent);
   border-radius: 999px;
   background: transparent;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
   line-height: 18px;
@@ -174,18 +174,18 @@ function alternarOpcao(id: string): void {
 }
 
 .opcao:hover {
-  border-color: rgb(255 255 255 / 25%);
-  color: var(--color-white-txt1);
+  border-color: color-mix(in srgb, var(--theme-txt-1) 25%, transparent);
+  color: var(--theme-txt-1);
 }
 
 .opcao[aria-pressed='true'] {
-  border-color: var(--color-blue);
-  background-color: rgb(0 180 241 / 14%);
-  color: var(--color-white-txt1);
+  border-color: var(--highligh-color);
+  background-color: color-mix(in srgb, var(--highligh-color) 14%, transparent);
+  color: var(--theme-txt-1);
 }
 
 .opcao:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 1px;
 }
 </style>

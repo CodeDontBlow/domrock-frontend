@@ -177,7 +177,7 @@ const aviso = computed<string>(() => {
 
 /* Título "Simulação" em Raleway Medium 24px, line-height 28px, Texto1 (641:1848) */
 .ficha-titulo {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
   font-weight: 500;
   font-size: 24px;
@@ -195,7 +195,7 @@ const aviso = computed<string>(() => {
   border: none;
   border-radius: 4px;
   background: transparent;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-size: 16px;
   cursor: pointer;
   padding: 0;
@@ -205,11 +205,11 @@ const aviso = computed<string>(() => {
 }
 
 .ficha-fechar:hover {
-  background-color: rgb(255 255 255 / 8%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .ficha-fechar:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 
@@ -220,7 +220,7 @@ const aviso = computed<string>(() => {
   padding: 0;
   border: none;
   background: none;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
   font-style: italic;
@@ -240,7 +240,7 @@ const aviso = computed<string>(() => {
 }
 
 .ficha-comando:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 
@@ -263,7 +263,7 @@ const aviso = computed<string>(() => {
 .ficha-grupo--limites {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgb(255 255 255 / 7%);
+  border-top: 1px solid color-mix(in srgb, var(--theme-txt-1) 7%, transparent);
 }
 
 .ficha-extras {
@@ -273,7 +273,7 @@ const aviso = computed<string>(() => {
 }
 
 .ficha-extras-titulo {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-size: 15px;
   font-weight: 500;
 }
@@ -291,8 +291,8 @@ const aviso = computed<string>(() => {
   padding: 5px 12px;
   border: none;
   border-radius: 999px;
-  background-color: var(--color-black-bg1);
-  color: var(--color-white-txt1);
+  background-color: var(--theme-bg2);
+  color: var(--theme-txt-1);
   font-family: var(--font-inconsolata);
   font-size: 14px;
   cursor: pointer;
@@ -300,18 +300,18 @@ const aviso = computed<string>(() => {
 }
 
 .extra-adicionar:hover:not(:disabled) {
-  background-color: rgb(255 255 255 / 8%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .extra-adicionar:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highligh-color);
   outline-offset: 2px;
 }
 
 /* Já na ficha: o botão fica apagado, como o "Adicionar Meta" do Figma do time */
 .extra-adicionar:disabled {
   background-color: transparent;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   cursor: default;
 }
 
@@ -331,8 +331,8 @@ const aviso = computed<string>(() => {
   justify-content: center;
   border: none;
   border-radius: 100px;
-  background-color: var(--color-blue);
-  color: var(--color-black-bg1);
+  background-color: var(--highligh-color);
+  color: var(--theme-bg1);
   font-family: var(--font-raleway);
   font-size: 16px;
   font-weight: 700;
@@ -343,23 +343,23 @@ const aviso = computed<string>(() => {
 }
 
 .ficha-simular:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--color-blue) 85%, white);
+  background-color: color-mix(in srgb, var(--highligh-color) 85%, var(--theme-txt-1));
 }
 
 .ficha-simular:disabled {
-  background-color: rgb(255 255 255 / 8%);
-  color: var(--color-gray-txt3-dark);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
+  color: var(--theme-txt3);
   cursor: not-allowed;
 }
 
 .ficha-simular:focus-visible {
-  outline: 2px solid var(--color-white-txt1);
+  outline: 2px solid var(--theme-txt-1);
   outline-offset: 2px;
 }
 
 .ficha-aviso {
   margin: 0;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-family: var(--font-raleway);
   font-size: 12px;
   line-height: 1.4;

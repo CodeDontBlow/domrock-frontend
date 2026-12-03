@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { getActivePinia } from 'pinia'
 import { VueDatePicker } from '@vuepic/vue-datepicker'
 import '@vuepic/vue-datepicker/dist/main.css'
 import { ptBR } from 'date-fns/locale'
+import { useTemaStore } from '@/stores/tema'
+
+const temaStore = getActivePinia() ? useTemaStore() : null
+const ehDark = computed(() => (temaStore ? temaStore.ehDark : true))
 
 // Mês de referência da campanha futura (ADR-006), em "YYYY-MM". Só meses fechados da base:
 // de julho de 2025 até o mês anterior ao atual. O tema é o mesmo do CampoPeriodo.
@@ -37,7 +42,7 @@ function alterar(valor: MesAno | null): void {
     :class="{ 'campo-periodo--faltando': faltando }"
     month-picker
     auto-apply
-    dark
+    :dark="ehDark"
     :locale="ptBR"
     :formats="{ input: 'MMM/yyyy' }"
     :min-date="PRIMEIRO_MES"

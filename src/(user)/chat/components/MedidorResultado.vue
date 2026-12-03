@@ -40,7 +40,7 @@ const posicaoMarca = computed(() =>
 .medidor-trilho {
   height: 8px;
   border-radius: 999px;
-  background-color: rgb(255 255 255 / 8%);
+  background-color: color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
   overflow: hidden;
 }
 
@@ -51,7 +51,7 @@ const posicaoMarca = computed(() =>
 }
 
 .tom--positivo {
-  background-color: var(--color-green);
+  background-color: var(--highligh-color);
 }
 
 .tom--aviso {
@@ -67,14 +67,14 @@ const posicaoMarca = computed(() =>
   top: -3px;
   width: 2px;
   height: 14px;
-  background-color: var(--color-white-txt1);
+  background-color: var(--theme-txt-1);
   transform: translateX(-1px);
 }
 
 .medidor-rotulo {
   position: absolute;
   top: 14px;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-family: var(--font-inconsolata);
   font-size: 12px;
   transform: translateX(-50%);

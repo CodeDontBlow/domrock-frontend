@@ -6,18 +6,18 @@ import type { SituacaoDoMes } from '../stores/importacao'
 const props = defineProps<{ situacao: SituacaoDoMes }>()
 
 const VISUAL: Record<SituacaoDoMes, { rotulo: string; ponto: string }> = {
-  PROCESSANDO: { rotulo: 'Processando', ponto: 'bg-blue' },
-  CONCLUIDO: { rotulo: 'Concluída', ponto: 'bg-green' },
+  PROCESSANDO: { rotulo: 'Processando', ponto: 'bg-highlight-color' },
+  CONCLUIDO: { rotulo: 'Concluída', ponto: 'bg-highlight-color' },
   PENDENTE: { rotulo: 'Pendente', ponto: 'bg-red' },
   FALHA: { rotulo: 'Falha', ponto: 'bg-red' },
-  NA_FILA: { rotulo: 'Na fila', ponto: 'bg-gray-txt3-dark' },
-  NAO_ENVIADO: { rotulo: 'Não enviado', ponto: 'bg-gray-txt3-dark' },
+  NA_FILA: { rotulo: 'Na fila', ponto: 'bg-theme-txt3' },
+  NAO_ENVIADO: { rotulo: 'Não enviado', ponto: 'bg-theme-txt3' },
 }
 </script>
 
 <template>
   <span
-    class="inline-flex items-center gap-2 font-label text-[14px] whitespace-nowrap text-gray-txt2-dark"
+    class="inline-flex items-center gap-2 font-label text-[14px] whitespace-nowrap text-theme-txt2"
   >
     <span
       class="size-2 shrink-0 rounded-full"

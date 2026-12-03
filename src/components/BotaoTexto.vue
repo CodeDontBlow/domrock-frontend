@@ -4,11 +4,11 @@
 withDefaults(
   defineProps<{
     variante?: 'cheio' | 'vazado'
-    cor?: 'azul' | 'vermelho' | 'verde'
+    cor?: 'highlight' | 'vermelho' | 'laranja'
     tipo?: 'button' | 'submit'
     disabled?: boolean
   }>(),
-  { variante: 'cheio', cor: 'azul', tipo: 'button', disabled: false },
+  { variante: 'cheio', cor: 'highlight', tipo: 'button', disabled: false },
 )
 </script>
 
@@ -25,7 +25,7 @@ withDefaults(
 
 <style scoped>
 .botao-texto {
-  --cor-botao: var(--color-blue);
+  --cor-botao: var(--highlight-color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -47,13 +47,9 @@ withDefaults(
   --cor-botao: var(--color-red);
 }
 
-.botao-texto--verde {
-  --cor-botao: var(--color-green);
-}
-
 .botao-texto--cheio {
   background-color: var(--cor-botao);
-  color: var(--color-black-bg1);
+  color: var(--color-theme-bg1);
 }
 
 .botao-texto--vazado {
@@ -70,7 +66,7 @@ withDefaults(
 }
 
 .botao-texto:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highlight-color);
   outline-offset: 2px;
 }
 

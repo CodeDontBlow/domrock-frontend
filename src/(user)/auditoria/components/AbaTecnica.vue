@@ -189,16 +189,16 @@ onBeforeUnmount(() => ++consultaAlertas)
         Nenhum passo de trilha registrado para esta versão.
       </p>
 
-      <div v-else class="flex flex-col rounded-lg border-2 border-black-bg2 overflow-hidden">
+      <div v-else class="flex flex-col rounded-lg border-2 border-theme-bg2 overflow-hidden">
         <div
           v-for="(passo, index) in passos"
           :key="`${passo.ordem}-${index}`"
-          class="flex flex-col overflow-hidden border-b-2 border-black-bg2 last:border-b-0"
+          class="flex flex-col overflow-hidden border-b-2 border-theme-bg2 last:border-b-0"
           :class="{ 'passo-bloqueado': passoComBloqueioOuErro(passo) }"
         >
           <button
             type="button"
-            class="flex items-center justify-between gap-3 w-full px-3 py-2.5 text-left hover:bg-black-bg1/70 transition-colors cursor-pointer group/tool"
+            class="flex items-center justify-between gap-3 w-full px-3 py-2.5 text-left hover:bg-theme-bg1/70 transition-colors cursor-pointer group/tool"
             :aria-expanded="estaPassoAberto(index)"
             @click="alternarPasso(index)"
           >
@@ -207,16 +207,16 @@ onBeforeUnmount(() => ++consultaAlertas)
                 class="bi text-[16px] shrink-0"
                 :class="[
                   obterIcone(passo.ferramenta),
-                  passoComBloqueioOuErro(passo) ? 'text-red' : 'text-blue',
+                  passoComBloqueioOuErro(passo) ? 'text-red' : 'text-highlight-color',
                 ]"
                 aria-hidden="true"
               ></i>
               <span
-                class="text-label text-white-txt1 truncate transition-colors"
+                class="text-label text-theme-txt1 truncate transition-colors"
                 :class="
                   passoComBloqueioOuErro(passo)
                     ? 'group-hover/tool:text-red'
-                    : 'group-hover/tool:text-blue'
+                    : 'group-hover/tool:text-highlight-color'
                 "
               >
                 {{ passo.descricao || passo.ferramenta }}
@@ -228,36 +228,36 @@ onBeforeUnmount(() => ++consultaAlertas)
                 {{ passoBloqueado(passo) ? 'Consulta bloqueada' : 'Erro na consulta' }}
               </span>
               <i
-                class="bi bi-chevron-down text-[12px] text-gray-txt3-dark shrink-0 transition-transform duration-200"
+                class="bi bi-chevron-down text-[12px] text-theme-txt3 shrink-0 transition-transform duration-200"
                 :class="[
                   { 'rotate-180': estaPassoAberto(index) },
                   passoComBloqueioOuErro(passo)
                     ? 'group-hover/tool:text-red'
-                    : 'group-hover/tool:text-white-txt1',
+                    : 'group-hover/tool:text-theme-txt1',
                 ]"
                 aria-hidden="true"
               ></i>
             </div>
 
-            <span class="text-metadata font-inconsolata text-gray-txt3-dark shrink-0 ml-2">
+            <span class="text-metadata font-inconsolata text-theme-txt3 shrink-0 ml-2">
               {{ formatarTempo(passo.tempo_ms) }}
             </span>
           </button>
 
           <div
             v-if="estaPassoAberto(index)"
-            class="flex flex-col gap-3 px-5 py-4 bg-black-bg1/60 text-metadata"
+            class="flex flex-col gap-3 px-5 py-4 bg-theme-bg1/60 text-metadata"
           >
             <div
               v-if="passoComBloqueioOuErro(passo)"
-              class="flex items-start gap-2 bg-black-bg2 px-3 py-2 rounded border-l-3 border-red passo-alerta-erro"
+              class="flex items-start gap-2 bg-theme-bg2 px-3 py-2 rounded border-l-3 border-red passo-alerta-erro"
               role="note"
             >
               <i
                 class="bi bi-exclamation-triangle-fill text-red shrink-0 mt-0.5"
                 aria-hidden="true"
               ></i>
-              <p class="text-white-txt1 text-label">
+              <p class="text-theme-txt1 text-label">
                 <strong>{{
                   passoBloqueado(passo) ? 'Motivo do bloqueio:' : 'Motivo do erro:'
                 }}</strong>
@@ -266,21 +266,21 @@ onBeforeUnmount(() => ++consultaAlertas)
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-label text-gray-txt3-dark">Nome da ferramenta:</span>
+              <span class="text-label text-theme-txt3">Nome da ferramenta:</span>
               <code
-                class="px-1.5 py-0.5 rounded bg-black-bg2 text-white-txt1 font-source-code-pro text-code"
+                class="px-1.5 py-0.5 rounded bg-theme-bg2 text-theme-txt1 font-source-code-pro text-code"
               >
                 {{ passo.ferramenta }}
               </code>
             </div>
 
             <div v-if="passo.tabelas_acessadas?.length" class="flex flex-col gap-1.5">
-              <span class="text-label text-gray-txt3-dark">Tabelas acessadas:</span>
+              <span class="text-label text-theme-txt3">Tabelas acessadas:</span>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span
                   v-for="tabela in passo.tabelas_acessadas"
                   :key="tabela"
-                  class="px-2 py-0.5 rounded bg-black-bg2 font-source-code-pro text-white-txt1 text-label"
+                  class="px-2 py-0.5 rounded bg-theme-bg2 font-source-code-pro text-theme-txt1 text-label"
                 >
                   {{ tabela }}
                 </span>
@@ -288,12 +288,12 @@ onBeforeUnmount(() => ++consultaAlertas)
             </div>
 
             <div v-if="passo.competencias?.length" class="flex flex-col gap-1.5">
-              <span class="text-label text-gray-txt3-dark">Competências:</span>
+              <span class="text-label text-theme-txt3">Competências:</span>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span
                   v-for="comp in passo.competencias"
                   :key="comp"
-                  class="px-2 py-0.5 rounded bg-black-bg2 font-source-code-pro text-white-txt1 text-label"
+                  class="px-2 py-0.5 rounded bg-theme-bg2 font-source-code-pro text-theme-txt1 text-label"
                 >
                   {{ comp }}
                 </span>
@@ -304,34 +304,34 @@ onBeforeUnmount(() => ++consultaAlertas)
               v-if="passo.registros_retornados !== null && passo.registros_retornados !== undefined"
               class="flex items-center gap-2"
             >
-              <span class="text-label text-gray-txt3-dark">Registros retornados:</span>
-              <span class="text-white-txt1 font-inconsolata text-label">
+              <span class="text-label text-theme-txt3">Registros retornados:</span>
+              <span class="text-theme-txt1 font-inconsolata text-label">
                 {{ passo.registros_retornados }}
               </span>
             </div>
 
             <div v-if="passo.sql_executado" class="flex flex-col gap-1">
-              <span class="text-label text-gray-txt3-dark">SQL executado:</span>
+              <span class="text-label text-theme-txt3">SQL executado:</span>
               <pre
                 tabindex="0"
                 role="region"
                 :aria-label="`SQL executado no passo ${passo.ordem}`"
-                class="p-2.5 rounded bg-black-bg2 font-source-code-pro text-code text-white-txt1 overflow-auto whitespace-pre-wrap max-h-48"
+                class="p-2.5 rounded bg-theme-bg2 font-source-code-pro text-code text-theme-txt1 overflow-auto whitespace-pre-wrap max-h-48"
               ><code>{{ passo.sql_executado }}</code></pre>
             </div>
 
             <div v-if="passo.filtros" class="flex flex-col gap-1">
-              <span class="text-label text-gray-txt3-dark">Filtros aplicados:</span>
+              <span class="text-label text-theme-txt3">Filtros aplicados:</span>
               <pre
                 tabindex="0"
                 role="region"
                 :aria-label="`Filtros aplicados no passo ${passo.ordem}`"
-                class="p-2 rounded bg-black-bg2 font-source-code-pro text-label text-gray-txt2-dark overflow-auto whitespace-pre-wrap max-h-36"
+                class="p-2 rounded bg-theme-bg2 font-source-code-pro text-label text-theme-txt2 overflow-auto whitespace-pre-wrap max-h-36"
               ><code>{{ passo.filtros }}</code></pre>
             </div>
 
             <div v-if="passo.dados?.length" class="flex flex-col gap-1">
-              <span class="text-label text-gray-txt3-dark">Dados retornados:</span>
+              <span class="text-label text-theme-txt3">Dados retornados:</span>
               <TabelaDados :linhas="passo.dados" />
             </div>
           </div>
@@ -346,7 +346,7 @@ onBeforeUnmount(() => ++consultaAlertas)
         tabindex="0"
         role="region"
         aria-label="Código Python gerado"
-        class="codigo-python p-3 rounded bg-black-bg2 font-source-code-pro text-code text-white-txt1 overflow-auto max-h-96"
+        class="codigo-python p-3 rounded bg-theme-bg2 font-source-code-pro text-code text-theme-txt1 overflow-auto max-h-96"
       ><code>{{ codigoPython }}</code></pre>
       <p v-else class="estado">Nenhum código Python disponível para esta versão.</p>
     </section>

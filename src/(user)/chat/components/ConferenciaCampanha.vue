@@ -71,13 +71,13 @@ defineProps<{
 }
 
 .conferencia-item dt {
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 12px;
   margin-bottom: 2px;
 }
 
 .conferencia-item dd {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-weight: 500;
 }
 </style>

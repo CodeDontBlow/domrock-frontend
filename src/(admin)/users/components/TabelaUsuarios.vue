@@ -25,18 +25,18 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="relative overflow-x-auto overscroll-x-none rounded-[5px] border border-gray-txt3-dark bg-black-bg2"
+    class="relative overflow-x-auto overscroll-x-none rounded-[5px] border border-theme-txt3 bg-theme-bg2"
   >
     <div
       v-if="carregando"
-      class="absolute inset-0 z-10 flex cursor-wait items-center justify-center bg-black-bg1/50"
+      class="absolute inset-0 z-10 flex cursor-wait items-center justify-center bg-theme-bg1/50"
     >
-      <span class="text-white-txt1">Carregando...</span>
+      <span class="text-theme-txt1">Carregando...</span>
     </div>
 
     <table class="w-full min-w-[800px] border-collapse text-left">
-      <thead class="bg-white-txt1/5 font-label text-[14px] text-gray-txt2-dark">
-        <tr class="border-b border-gray-txt3-dark/35">
+      <thead class="bg-theme-txt1/5 font-label text-[14px] text-theme-txt2">
+        <tr class="border-b border-theme-txt3/35">
           <th scope="col" class="py-3 pr-2 pl-5 font-normal">Nome</th>
           <th scope="col" class="px-2 py-3 font-normal">E-mail</th>
           <th scope="col" class="w-[216px] px-2 py-3 font-normal">Perfil</th>
@@ -50,10 +50,10 @@ const emit = defineEmits<{
           <td colspan="5" class="px-5 py-12">
             <div role="alert" class="flex flex-col items-center gap-2 text-center">
               <i class="bi bi-exclamation-circle text-[22px] text-red" aria-hidden="true"></i>
-              <p class="text-[16px] leading-5 text-white-txt1">
+              <p class="text-[16px] leading-5 text-theme-txt1">
                 Não foi possível carregar os usuários
               </p>
-              <p class="font-label text-[12px] text-gray-txt2-dark">
+              <p class="font-label text-[12px] text-theme-txt2">
                 Confira a conexão e tente de novo.
               </p>
               <BotaoTexto variante="vazado" class="mt-2" @click="emit('tentarDeNovo')"
@@ -78,9 +78,9 @@ const emit = defineEmits<{
 
     <footer
       v-if="!falhou"
-      class="flex min-w-[800px] items-center justify-between border-t border-gray-txt3-dark px-5 py-3"
+      class="flex min-w-[800px] items-center justify-between border-t border-theme-txt3 px-5 py-3"
     >
-      <span class="font-label text-[14px] text-gray-txt2-dark">
+      <span class="font-label text-[14px] text-theme-txt2">
         Página {{ totalPaginas === 0 ? 0 : paginaAtual + 1 }} de {{ totalPaginas }}
       </span>
       <div class="flex gap-2.5">

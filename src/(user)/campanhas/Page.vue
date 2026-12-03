@@ -123,7 +123,7 @@ onMounted(() => store.listar())
 }
 
 .page-titulo {
-  color: var(--color-white-txt1);
+  color: var(--theme-txt1);
   font-family: var(--font-forum);
   font-size: 32px;
   font-weight: 400;
@@ -141,7 +141,7 @@ onMounted(() => store.listar())
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 999px;
   background-color: transparent;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 13px;
   cursor: pointer;
@@ -149,19 +149,19 @@ onMounted(() => store.listar())
 }
 
 .filtro-chip--ativo {
-  background-color: var(--color-blue);
-  border-color: var(--color-blue);
-  color: var(--color-black-bg1);
+  background-color: var(--highlight-color);
+  border-color: currentColor;
+  color: var(--theme-bg1);
   font-weight: 600;
 }
 
 .filtro-chip:not(.filtro-chip--ativo):hover {
-  border-color: var(--color-white-txt1);
-  color: var(--color-white-txt1);
+  color: var(--highlight-color);
+  border-color: currentColor;
 }
 
 .filtro-chip:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highlight-color);
   outline-offset: 2px;
 }
 
@@ -171,7 +171,7 @@ onMounted(() => store.listar())
   align-items: center;
   gap: 12px;
   padding: 60px 0;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 15px;
 }
@@ -194,7 +194,7 @@ onMounted(() => store.listar())
 .th {
   padding: 10px 14px;
   text-align: left;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-family: var(--font-raleway);
   font-size: 12px;
   font-weight: 600;
@@ -206,7 +206,7 @@ onMounted(() => store.listar())
 
 .td {
   padding: 12px 14px;
-  color: var(--color-white-txt1);
+  color: var(--theme-txt1);
   font-family: var(--font-raleway);
   font-size: 14px;
   border-bottom: 1px solid rgb(255 255 255 / 5%);
@@ -221,7 +221,7 @@ onMounted(() => store.listar())
 
 .td--periodo {
   white-space: nowrap;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 13px;
 }
 
@@ -235,7 +235,7 @@ onMounted(() => store.listar())
 }
 
 .tr-linha:focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--highlight-color);
   outline-offset: -2px;
 }
 
@@ -248,7 +248,7 @@ onMounted(() => store.listar())
   display: none;
   font-family: var(--font-inconsolata);
   font-size: 12px;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   margin-top: 2px;
 }
 

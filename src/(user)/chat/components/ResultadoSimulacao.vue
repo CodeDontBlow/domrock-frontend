@@ -140,10 +140,10 @@ function aplicar(cenario: CenarioAlternativo): void {
 .resultado {
   align-self: stretch;
   padding: 24px 24px 12px;
-  border: 1px solid rgb(255 255 255 / 6%);
+  border: 1px solid color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
   border-radius: 10px;
   /* Sem fundo próprio: usa o mesmo fundo do chat (decisão de layout, Leo, 28/10) */
-  color: var(--color-white-txt1);
+  color: var(--theme-txt-1);
   font-family: var(--font-raleway);
 }
 
@@ -155,13 +155,13 @@ function aplicar(cenario: CenarioAlternativo): void {
 
 .resultado-linha {
   max-width: 68ch;
-  color: var(--color-gray-txt2-dark);
+  color: var(--theme-txt2);
   font-size: 16px;
   line-height: 1.4;
 }
 
 .tom--positivo {
-  color: var(--color-green);
+  color: var(--highligh-color);
 }
 
 .tom--aviso {
@@ -177,7 +177,7 @@ function aplicar(cenario: CenarioAlternativo): void {
   flex-direction: column;
   gap: 12px;
   padding-top: 20px;
-  border-top: 1px solid rgb(255 255 255 / 7%);
+  border-top: 1px solid color-mix(in srgb, var(--theme-txt-1) 8%, transparent);
 }
 
 .resultado-explicacao {
@@ -200,14 +200,14 @@ function aplicar(cenario: CenarioAlternativo): void {
   margin-top: 12px;
   padding-left: 16px;
   list-style: disc;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-size: 12px;
   line-height: 1.5;
 }
 
 .secao-rodape {
   margin-top: 10px;
-  color: var(--color-gray-txt3-dark);
+  color: var(--theme-txt3);
   font-size: 12px;
 }
 
